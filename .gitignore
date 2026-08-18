@@ -1,0 +1,7 @@
+# Archivos que crea el sistema y no deben publicarse
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Carpeta local de Vercel (si algún día usas el CLI)
+.vercel

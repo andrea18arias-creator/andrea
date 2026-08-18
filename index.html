@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paula Arias — Head of Paid Media &amp; Comunicadora Social</title>
+<meta name="description" content="Paula Andrea Arias Castaño. Head of Paid Media, Team Coordinator y Comunicadora Social y Periodista. Estrategia digital, pauta multiplataforma, guion, diseño y liderazgo de equipos creativos.">
+<meta name="author" content="Paula Andrea Arias Castaño">
+
+<meta property="og:title" content="Paula Arias — Head of Paid Media &amp; Comunicadora Social">
+<meta property="og:description" content="Estrategia digital, pauta multiplataforma y liderazgo de equipos de diseño, edición y comunicación.">
+<meta property="og:type" content="profile">
+<!-- 👉 EDITAR CUANDO YA ESTÉ ONLINE: para que al compartir el enlace en LinkedIn
+     salga tu foto en vez de un recuadro vacío, descomenta estas dos líneas y
+     reemplaza la dirección por la real (tiene que ser completa, con https://).
+<meta property="og:url" content="https://tu-sitio.netlify.app/">
+<meta property="og:image" content="https://tu-sitio.netlify.app/foto.jpg">
+-->
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23D2694A'/><text x='50' y='73' font-family='Georgia,serif' font-size='64' fill='%23FBF6F0' text-anchor='middle'>P</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   1. PALETA
+   Base cálida (crema + negro café) con SEIS acentos de color.
+   Cambia estos valores y cambia toda la página.
+   ============================================================ */
+:root{
+  /* --- Neutros --- */
+  --cream:      #FBF6F0;   /* fondo principal */
+  --sand:       #F6EADB;   /* fondo arena */
+  --blush:      #FAE7E2;   /* fondo rosado */
+  --espresso:   #221913;   /* negro café */
+  --ink-soft:   #4C3B33;
+  --muted:      #8C7A6F;
+  --line:       #E6D8C9;
+
+  /* --- Acentos --- */
+  --c1: #C4736A;  --c1-s: #F5DDD8;   /* rosa terroso  */
+  --c2: #D2694A;  --c2-s: #FADFD1;   /* terracota     */
+  --c3: #D3A03A;  --c3-s: #F8EACA;   /* mostaza       */
+  --c4: #6F8C5C;  --c4-s: #E2EBD9;   /* oliva         */
+  --c5: #2E6E6E;  --c5-s: #D6E7E5;   /* petróleo      */
+  --c6: #8A4F63;  --c6-s: #F0DCE3;   /* ciruela       */
+
+  --c: var(--c1);  --c-s: var(--c1-s);   /* acento por defecto */
+
+  /* --- Tipografía ---
+     --display : títulos (Fraunces, serif suave y redondeada)
+     --text    : texto corrido, menú y botones (Bitter, slab serif amigable) */
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --text:    "Bitter", Georgia, "Times New Roman", serif;
+
+  --maxw: 1140px;
+  --pad: clamp(1.25rem, 5vw, 2.5rem);
+  --section-y: clamp(4.5rem, 11vw, 8rem);
+}
+
+/* Clases de color reutilizables: pon .accent-3 a cualquier bloque
+   y todo lo que use var(--c) dentro se pinta de mostaza. */
+.accent-1{ --c:var(--c1); --c-s:var(--c1-s); }
+.accent-2{ --c:var(--c2); --c-s:var(--c2-s); }
+.accent-3{ --c:var(--c3); --c-s:var(--c3-s); }
+.accent-4{ --c:var(--c4); --c-s:var(--c4-s); }
+.accent-5{ --c:var(--c5); --c-s:var(--c5-s); }
+.accent-6{ --c:var(--c6); --c-s:var(--c6-s); }
+
+*, *::before, *::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+
+body{
+  margin:0; background:var(--cream); color:var(--espresso);
+  font-family:var(--text); font-size:16px; line-height:1.72; font-weight:400;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; }
+.wrap{ max-width:var(--maxw); margin-inline:auto; padding-inline:var(--pad); }
+
+/* ============================================================
+   2. IDIOMA ES / EN
+   Cada texto está dos veces: <span class="t" lang="es"> y lang="en".
+   El botón cambia data-lang en <html> y el CSS oculta el que no toca.
+   ============================================================ */
+html[data-lang="es"] .t[lang="en"]{ display:none !important; }
+html[data-lang="en"] .t[lang="es"]{ display:none !important; }
+
+/* ---------- Tipografía ---------- */
+h1,h2,h3,h4{ font-family:var(--display); font-weight:500; line-height:1.14; margin:0; letter-spacing:-.015em; }
+h1{ font-size:clamp(2.4rem, 6.4vw, 4.4rem); font-weight:400; line-height:1.08; }
+h2{ font-size:clamp(1.85rem, 4.2vw, 2.9rem); font-weight:400; }
+h3{ font-size:1.28rem; }
+p{ margin:0 0 1.1em; }
+p:last-child{ margin-bottom:0; }
+
+/* Palabra resaltada con trazo de color por detrás */
+.hl{
+  font-style:italic; color:var(--c); white-space:nowrap;
+  padding-inline:.06em; border-radius:3px;
+  background:linear-gradient(to top, var(--c-s) 0 .26em, transparent .26em);
+}
+.hl-2{ --c:var(--c2); --c-s:var(--c2-s); }
+.hl-5{ --c:var(--c5); --c-s:var(--c5-s); }
+
+.eyebrow{
+  font-family:var(--text); font-size:.7rem; font-weight:600;
+  letter-spacing:.18em; text-transform:uppercase; color:var(--c);
+  margin:0 0 1.5rem; display:flex; align-items:center; gap:1rem;
+}
+.eyebrow::after{ content:""; flex:1; height:2px; background:var(--c-s); border-radius:2px; }
+.eyebrow.center{ justify-content:center; }
+.eyebrow.center::before{ content:""; flex:1; height:2px; background:var(--c-s); border-radius:2px; }
+
+.lead{ font-size:clamp(1rem, 1.8vw, 1.12rem); color:var(--ink-soft); max-width:60ch; }
+
+/* ---------- Header ---------- */
+header{
+  position:sticky; top:0; z-index:60;
+  background:rgba(251,246,240,.88); backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent; transition:border-color .3s ease;
+}
+header.scrolled{ border-bottom-color:var(--line); }
+.nav{ display:flex; align-items:center; justify-content:space-between; gap:1rem; height:74px; }
+
+.brand{ font-family:var(--display); font-size:1.3rem; font-weight:400; text-decoration:none; }
+.brand b{ font-weight:600; }
+.brand i{ font-style:normal; color:var(--c2); }
+
+.nav-right{ display:flex; align-items:center; gap:1.6rem; }
+.nav-links{ display:flex; gap:1.8rem; list-style:none; margin:0; padding:0; }
+.nav-links a{ text-decoration:none; font-size:.86rem; color:var(--ink-soft); padding:.25rem 0; position:relative; transition:color .2s ease; }
+.nav-links a::after{ content:""; position:absolute; left:0; bottom:0; height:2px; width:0; background:var(--c); transition:width .25s ease; border-radius:2px; }
+.nav-links li:nth-child(1) a{ --c:var(--c1); } .nav-links li:nth-child(2) a{ --c:var(--c3); }
+.nav-links li:nth-child(3) a{ --c:var(--c4); } .nav-links li:nth-child(4) a{ --c:var(--c5); }
+.nav-links li:nth-child(5) a{ --c:var(--c6); }
+.nav-links a:hover{ color:var(--espresso); }
+.nav-links a:hover::after{ width:100%; }
+
+.lang{ display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:var(--cream); }
+.lang button{
+  font-family:var(--text); font-size:.74rem; letter-spacing:.1em; font-weight:500;
+  padding:.42rem .8rem; border:0; background:transparent; color:var(--muted);
+  cursor:pointer; transition:background .2s ease, color .2s ease;
+}
+.lang button[aria-pressed="true"]{ background:var(--c2); color:#fff; }
+
+.nav-toggle{ display:none; background:none; border:0; cursor:pointer; padding:.5rem; color:var(--espresso); }
+
+/* ---------- Botones ---------- */
+.btn{
+  display:inline-flex; align-items:center; gap:.6rem;
+  padding:.85rem 1.7rem; border-radius:999px;
+  font-family:var(--text); font-size:.86rem; font-weight:500; letter-spacing:.02em;
+  text-decoration:none; cursor:pointer; border:2px solid var(--espresso);
+  transition:transform .2s ease, background .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.btn-primary{ background:var(--espresso); color:var(--cream); }
+.btn-primary:hover{ background:var(--c2); border-color:var(--c2); transform:translateY(-3px); box-shadow:0 12px 24px -14px var(--c2); }
+.btn-ghost{ background:transparent; border-color:var(--c5); color:var(--c5); }
+.btn-ghost:hover{ background:var(--c5); color:var(--cream); transform:translateY(-3px); }
+
+/* ---------- Hero ---------- */
+.hero{ position:relative; padding:clamp(3rem,8vw,5.5rem) 0 var(--section-y); overflow:hidden; }
+.hero::before, .hero::after{ content:""; position:absolute; border-radius:50%; z-index:0; pointer-events:none; }
+.hero::before{ width:640px; height:640px; right:-160px; top:-220px; background:radial-gradient(circle at 35% 35%, var(--c1-s), transparent 68%); }
+.hero::after{ width:520px; height:520px; left:-200px; top:120px; background:radial-gradient(circle at 60% 40%, var(--c3-s), transparent 66%); }
+.hero .wrap{ position:relative; z-index:1; }
+
+.hero-grid{ display:grid; grid-template-columns:1.45fr .55fr; gap:clamp(2rem,6vw,4rem); align-items:center; }
+.hero h1{ margin-bottom:1.9rem; }
+
+.hero-roles{ display:flex; flex-wrap:wrap; gap:.5rem; list-style:none; padding:0; margin:0 0 2rem; font-size:.76rem; letter-spacing:.06em; font-weight:500; }
+.hero-roles li{ padding:.4rem 1rem; border-radius:999px; color:var(--c); background:var(--c-s); }
+.hero-roles li:nth-child(1){ --c:var(--c2); --c-s:var(--c2-s); }
+.hero-roles li:nth-child(2){ --c:var(--c5); --c-s:var(--c5-s); }
+.hero-roles li:nth-child(3){ --c:var(--c6); --c-s:var(--c6-s); }
+.hero-roles li:nth-child(4){ --c:var(--c4); --c-s:var(--c4-s); }
+
+.hero-actions{ display:flex; flex-wrap:wrap; gap:.75rem; margin-top:2.4rem; }
+
+.portrait-wrap{ position:relative; }
+.portrait-wrap::before{
+  content:""; position:absolute; inset:-18px -18px 40px -18px;
+  border-radius:220px 220px 12px 12px; border:2px solid var(--c3); z-index:0;
+}
+.portrait{
+  position:relative; z-index:1;
+  aspect-ratio:3/4; border-radius:210px 210px 8px 8px;
+  background:linear-gradient(165deg, var(--c1-s) 0%, var(--c3-s) 55%, var(--c5-s) 100%);
+  display:grid; place-items:center; text-align:center;
+  color:var(--ink-soft); font-size:.76rem; letter-spacing:.12em; text-transform:uppercase;
+  overflow:hidden;
+}
+.portrait img{ width:100%; height:100%; object-fit:cover; }
+
+/* Cifras */
+.facts{ display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:clamp(3rem,7vw,4.5rem); }
+.fact{ background:var(--c-s); border-radius:10px; padding:1.7rem 1.5rem; border-bottom:4px solid var(--c); }
+.fact strong{ font-family:var(--display); font-size:2.4rem; font-weight:600; display:block; line-height:1; color:var(--c); }
+.fact span{ font-size:.82rem; color:var(--ink-soft); }
+
+/* ---------- Ticker ---------- */
+.ticker{ background:var(--espresso); overflow:hidden; padding:1rem 0; }
+.ticker-track{ display:flex; width:max-content; animation:slide 34s linear infinite; }
+.ticker-track ul{ display:flex; align-items:center; gap:2.4rem; list-style:none; margin:0; padding:0 1.2rem 0 0; }
+.ticker li{
+  font-family:var(--display); font-size:1.25rem; font-style:italic; font-weight:400;
+  color:var(--c); white-space:nowrap; display:flex; align-items:center; gap:2.4rem;
+}
+.ticker li::after{ content:"\2733"; font-size:.85rem; color:var(--cream); opacity:.45; font-style:normal; }
+@keyframes slide{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+@media (prefers-reduced-motion: reduce){ .ticker-track{ animation:none; } }
+
+/* ---------- Secciones ---------- */
+section{ padding-block:var(--section-y); }
+.section-sand{ background:var(--sand); }
+.section-blush{ background:linear-gradient(180deg, var(--blush), var(--cream)); }
+.section-dark{ background:var(--espresso); color:var(--cream); }
+.section-dark h2, .section-dark h3{ color:var(--cream); }
+.section-dark .lead, .section-dark p{ color:rgba(251,246,240,.84); }
+.section-dark .eyebrow::after, .section-dark .eyebrow::before{ background:rgba(251,246,240,.22); }
+
+.two-col{ display:grid; grid-template-columns:.85fr 1.15fr; gap:clamp(2rem,6vw,4.5rem); align-items:start; }
+
+/* Consejos de jefes: cada uno de un color */
+.quotes{ list-style:none; margin:2.4rem 0 0; padding:0; display:grid; gap:.7rem; }
+.quotes li{
+  padding:1.1rem 1.4rem; border-radius:10px;
+  background:rgba(251,246,240,.05); border-left:4px solid var(--c);
+  font-family:var(--display); font-size:1.1rem; font-style:italic; font-weight:400; color:var(--cream);
+  transition:background .25s ease, transform .25s ease;
+}
+.quotes li:hover{ background:rgba(251,246,240,.1); transform:translateX(6px); }
+.quotes li:nth-child(1){ --c:var(--c1); } .quotes li:nth-child(2){ --c:var(--c2); }
+.quotes li:nth-child(3){ --c:var(--c3); } .quotes li:nth-child(4){ --c:var(--c4); }
+.quotes li:nth-child(5){ --c:var(--c5); } .quotes li:nth-child(6){ --c:var(--c6); }
+
+/* ---------- Aptitudes ---------- */
+.skills{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.2rem; margin-top:3rem; }
+.skill{
+  background:var(--cream); border-radius:12px; padding:clamp(1.7rem,3vw,2.2rem);
+  border:1px solid var(--line); border-top:5px solid var(--c);
+  transition:background .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.skill:hover{ background:var(--c-s); transform:translateY(-5px); box-shadow:0 20px 40px -30px var(--c); }
+.skill .num{
+  font-family:var(--text); font-size:.78rem; font-weight:600; letter-spacing:.1em;
+  color:var(--c); background:var(--c-s); border-radius:999px;
+  width:2.4rem; height:2.4rem; display:grid; place-items:center; margin-bottom:1.1rem;
+}
+.skill:hover .num{ background:var(--cream); }
+.skill h3{ font-size:1.18rem; margin-bottom:.5rem; }
+.skill p{ font-size:.9rem; color:var(--ink-soft); }
+
+/* ---------- Portafolio ---------- */
+.filters{ display:flex; flex-wrap:wrap; gap:.5rem; margin:2.4rem 0 2.4rem; }
+.filter{
+  font-family:var(--text); font-size:.82rem; letter-spacing:.01em; font-weight:500;
+  padding:.5rem 1.15rem; border-radius:999px; cursor:pointer;
+  border:2px solid var(--c-s); background:transparent; color:var(--ink-soft);
+  transition:all .2s ease;
+}
+.filter:hover{ border-color:var(--c); color:var(--c); }
+.filter[aria-pressed="true"]{ background:var(--c); border-color:var(--c); color:#fff; }
+
+.projects{
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr));
+  gap:1.4rem; align-items:start; list-style:none; margin:0; padding:0;
+}
+.project{
+  position:relative; border:1px solid var(--line); border-radius:12px; background:var(--cream);
+  overflow:hidden; display:flex; flex-direction:column;
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.project::before{ content:""; position:absolute; inset:0 0 auto 0; height:5px; background:var(--c); z-index:2; }
+.project.is-hidden{ display:none; }
+.project:hover{ transform:translateY(-6px); border-color:var(--c); box-shadow:0 26px 50px -32px var(--c); }
+
+/* Proporción de la miniatura según el tipo de pieza.
+   Se decide por la extensión del archivo, así no hay saltos al cargar:
+   los reels van en 9:16 (vertical completo) y las imágenes en 4:5. */
+.project-thumb{
+  aspect-ratio:4/5; border-bottom:1px solid var(--line);
+  background:linear-gradient(145deg, var(--c-s) 0%, var(--cream) 100%);
+  display:grid; place-items:center; position:relative;
+}
+.project[data-media$=".mp4"] .project-thumb,
+.project[data-media$=".webm"] .project-thumb,
+.project[data-media$=".mov"] .project-thumb{ aspect-ratio:9/16; }
+.project-thumb img{ width:100%; height:100%; object-fit:cover; }
+.project-thumb .glyph{ color:var(--c); opacity:.55; }
+.media-badge{
+  position:absolute; top:.85rem; right:.85rem; z-index:2;
+  font-size:.64rem; letter-spacing:.14em; text-transform:uppercase; font-weight:500;
+  background:var(--espresso); color:var(--cream); padding:.22rem .6rem; border-radius:999px;
+}
+.project-body{ padding:1.4rem 1.4rem 1.6rem; display:flex; flex-direction:column; flex:1; }
+.project-cat{ font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; font-weight:500; color:var(--c); margin-bottom:.6rem; }
+.project h3{ font-size:1.12rem; margin-bottom:.5rem; }
+.project p{ font-size:.88rem; color:var(--ink-soft); }
+.project-link{
+  margin-top:1.2rem; font-size:.84rem; text-decoration:none; color:var(--c);
+  display:inline-flex; align-items:center; gap:.45rem; align-self:flex-start;
+  border-bottom:2px solid var(--c-s); padding-bottom:2px;
+  transition:gap .2s ease, border-color .2s ease;
+}
+.project-link:hover{ gap:.75rem; border-color:var(--c); }
+
+/* --- Video o imagen dentro de la tarjeta ---
+   Mientras el archivo no exista, se ve el ícono de color.
+   Cuando carga, aparece el video/imagen y se activa el reproductor. */
+.project-thumb .media{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; opacity:0; transition:opacity .35s ease;
+}
+.project-thumb.has-media .media{ opacity:1; }
+.project-thumb.has-media .glyph{ opacity:0; }
+
+.thumb-btn{
+  position:absolute; inset:0; z-index:3; display:none;
+  border:0; padding:0; background:transparent; cursor:zoom-in;
+}
+.project-thumb.has-media .thumb-btn{ display:block; }
+
+.play-badge{
+  position:absolute; left:.85rem; bottom:.85rem; z-index:4; pointer-events:none;
+  width:2.5rem; height:2.5rem; border-radius:50%;
+  background:rgba(34,25,19,.7); color:var(--cream);
+  display:none; place-items:center;
+  transition:transform .25s ease, background .25s ease;
+}
+.project-thumb.has-media.is-video .play-badge,
+.project-thumb.has-media.is-gallery .play-badge{ display:grid; }
+.project:hover .play-badge{ background:var(--c); transform:scale(1.1); }
+.slide-count{
+  position:absolute; right:.85rem; bottom:.85rem; z-index:4; pointer-events:none;
+  display:none; font-size:.66rem; font-weight:600; letter-spacing:.08em;
+  background:rgba(34,25,19,.7); color:var(--cream);
+  padding:.28rem .6rem; border-radius:999px;
+}
+.project-thumb.has-media.is-gallery .slide-count{ display:block; }
+
+/* --- Nota / aclaración debajo del portafolio --- */
+.note{
+  display:flex; gap:.9rem; align-items:flex-start;
+  margin:2.8rem 0 0; padding:1.1rem 1.4rem; max-width:72ch;
+  border:1px solid var(--line); border-left:4px solid var(--c); border-radius:10px;
+  background:rgba(255,255,255,.55);
+  font-size:.85rem; line-height:1.65; color:var(--ink-soft);
+}
+.note svg{ flex:none; color:var(--c); margin-top:.25rem; }
+.note strong{ color:var(--espresso); font-weight:600; }
+
+/* --- Reproductor a pantalla completa (lightbox) --- */
+.lightbox{
+  position:fixed; inset:0; z-index:100; display:none;
+  place-items:center; padding:clamp(1rem,4vw,2.5rem);
+  background:rgba(20,14,10,.9); backdrop-filter:blur(8px);
+}
+.lightbox.open{ display:grid; }
+.lightbox-inner{ position:relative; width:100%; max-width:min(92vw,440px); }
+/* La pieza se dimensiona por su alto, así el vertical 9:16 se ve completo
+   y sin barras negras a los lados. */
+.lightbox video, .lightbox img{
+  display:block; margin-inline:auto;
+  width:auto; height:auto; max-width:100%; max-height:80vh;
+  border-radius:12px; background:#000;
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.85);
+}
+.lightbox-caption{
+  color:var(--cream); font-size:.88rem; margin:1.1rem 0 0; text-align:center;
+}
+.lightbox-caption a{ color:var(--c3); }
+.lightbox-close{
+  position:absolute; top:-3.2rem; right:0; width:2.6rem; height:2.6rem;
+  border-radius:50%; border:2px solid rgba(251,246,240,.35); background:transparent;
+  color:var(--cream); cursor:pointer; display:grid; place-items:center;
+  transition:background .2s ease, border-color .2s ease;
+}
+.lightbox-close:hover{ background:var(--c2); border-color:var(--c2); }
+
+/* Flechas y contador — solo aparecen cuando la pieza es un carrusel */
+.lightbox-nav{
+  position:absolute; top:50%; transform:translateY(-50%); z-index:5;
+  width:2.8rem; height:2.8rem; border-radius:50%; border:0; cursor:pointer;
+  background:rgba(34,25,19,.65); color:var(--cream);
+  display:none; place-items:center; transition:background .2s ease;
+}
+.lightbox.is-gallery .lightbox-nav{ display:grid; }
+.lightbox-nav:hover{ background:var(--c2); }
+.lightbox-prev{ left:-3.6rem; }
+.lightbox-next{ right:-3.6rem; }
+.lightbox-counter{
+  display:none; margin-left:.6rem; padding:.16rem .6rem; border-radius:999px;
+  background:rgba(251,246,240,.14); font-size:.78rem; white-space:nowrap;
+}
+.lightbox.is-gallery .lightbox-counter{ display:inline-block; }
+@media (max-width: 820px){
+  .lightbox-prev{ left:.5rem; }
+  .lightbox-next{ right:.5rem; }
+}
+
+/* ---------- Experiencia ---------- */
+.timeline{ margin-top:3.2rem; position:relative; padding-left:2.2rem; }
+.timeline::before{
+  content:""; position:absolute; left:5px; top:.7rem; bottom:.7rem; width:3px; border-radius:3px;
+  background:linear-gradient(180deg, var(--c1), var(--c2), var(--c3), var(--c4), var(--c5), var(--c6));
+}
+.job{ position:relative; padding-bottom:3.2rem; }
+.job:last-child{ padding-bottom:0; }
+.job::before{
+  content:""; position:absolute; left:calc(-2.2rem + 1px); top:.6rem;
+  width:11px; height:11px; border-radius:50%; background:var(--c); box-shadow:0 0 0 4px var(--sand);
+}
+.job-company{
+  display:inline-block; font-family:var(--text); font-size:.68rem; font-weight:600;
+  letter-spacing:.13em; text-transform:uppercase; color:var(--c);
+  background:var(--c-s); padding:.28rem .8rem; border-radius:999px; margin-bottom:.8rem;
+}
+.job-meta{ font-size:.85rem; color:var(--muted); margin:.25rem 0 .9rem; }
+.job-meta .dot{ color:var(--c); margin-inline:.5rem; }
+.job p{ font-size:.93rem; color:var(--ink-soft); max-width:64ch; }
+.job .role + .role{ margin-top:1.8rem; padding-top:1.5rem; border-top:2px dashed var(--c-s); }
+.badge-now{
+  display:inline-block; font-size:.64rem; letter-spacing:.14em; text-transform:uppercase; font-weight:500;
+  background:var(--c4); color:#fff; padding:.2rem .65rem; border-radius:999px;
+  margin-left:.6rem; vertical-align:middle;
+}
+
+/* ---------- Educación ---------- */
+.edu-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.4rem; margin-top:3rem; }
+.edu-card{
+  border:1px solid rgba(251,246,240,.16); border-top:5px solid var(--c);
+  border-radius:12px; padding:1.9rem 1.7rem; transition:background .25s ease, transform .25s ease;
+}
+.edu-card:hover{ background:rgba(251,246,240,.06); transform:translateY(-5px); }
+.edu-card .job-company{ color:var(--espresso); background:var(--c); }
+.edu-card h3{ font-size:1.18rem; margin-bottom:.5rem; }
+.edu-card .job-meta{ color:rgba(251,246,240,.6); margin-bottom:0; }
+.certs{ list-style:none; padding:0; margin:1rem 0 0; display:flex; flex-wrap:wrap; gap:.45rem; }
+.certs li{ font-size:.78rem; padding:.32rem .8rem; border:1px solid rgba(251,246,240,.28); border-radius:999px; color:rgba(251,246,240,.88); }
+
+/* ---------- Contacto ---------- */
+.contact{ text-align:center; }
+.contact .lead{ margin-inline:auto; }
+.contact h2{ margin-bottom:1.2rem; }
+.contact-handle{
+  display:inline-flex; align-items:center; gap:.8rem;
+  font-family:var(--display); font-size:clamp(1.25rem,3.6vw,2.05rem); font-style:italic; font-weight:400;
+  text-decoration:none; margin:2.4rem 0 .5rem; color:var(--c5);
+  border-bottom:3px solid var(--c5-s); padding-bottom:.3rem;
+  transition:color .25s ease, border-color .25s ease;
+  word-break:break-word;
+}
+.contact-handle:hover{ color:var(--c2); border-color:var(--c2); }
+.contact-actions{ display:flex; flex-wrap:wrap; gap:.75rem; justify-content:center; margin-top:2.2rem; }
+
+/* ---------- Footer ---------- */
+footer{ background:var(--espresso); color:rgba(251,246,240,.7); padding-block:2.4rem; font-size:.85rem; }
+.footer-inner{ display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-between; align-items:center; }
+.footer-links{ display:flex; gap:1.6rem; list-style:none; margin:0; padding:0; }
+.footer-links a{ text-decoration:none; transition:color .2s ease; }
+.footer-links a:hover{ color:var(--c3); }
+
+/* ---------- Animación ---------- */
+.reveal{ opacity:0; transform:translateY(24px); transition:opacity .75s ease, transform .75s ease; }
+.reveal.visible{ opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce){
+  .reveal{ opacity:1; transform:none; transition:none; }
+  .project:hover, .btn:hover, .skill:hover, .edu-card:hover{ transform:none; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px){
+  .hero-grid{ grid-template-columns:1fr; }
+  .portrait-wrap{ max-width:290px; }
+  .portrait{ aspect-ratio:4/5; }
+  .two-col{ grid-template-columns:1fr; }
+  .facts{ grid-template-columns:1fr; }
+}
+@media (max-width: 780px){
+  .nav-toggle{ display:block; }
+  .nav-links{
+    position:absolute; top:74px; left:0; right:0; flex-direction:column; gap:0;
+    background:var(--cream); border-block:1px solid var(--line);
+    padding:.5rem var(--pad) 1.2rem; display:none;
+  }
+  .nav-links.open{ display:flex; }
+  .nav-links a{ padding:.9rem 0; font-size:1rem; border-bottom:1px solid var(--line); }
+  .nav-links li:last-child a{ border-bottom:0; }
+  .quotes li{ font-size:1rem; }
+  .ticker li{ font-size:1.05rem; }
+
+  /* Áreas táctiles: en pantalla táctil todo lo que se toca necesita
+     al menos 44 px de alto para no fallar el toque. */
+  .lang button{ min-height:44px; padding-inline:1.05rem; }
+  .filter{ min-height:44px; padding-inline:1.2rem; }
+  .nav-toggle{ min-height:44px; min-width:44px; padding:.7rem; margin-right:-.7rem; }
+  .btn{ min-height:48px; }
+  .project-link{ min-height:44px; align-items:center; }
+  .lightbox-nav{ width:3.1rem; height:3.1rem; }
+  .lightbox-close{ width:3rem; height:3rem; }
+}
+
+/* En pantallas táctiles no hay "pasar el mouse": el botón de play
+   queda siempre visible con el color de la pieza. */
+@media (hover: none){
+  .play-badge{ background:var(--c); }
+}
+
+:focus-visible{ outline:3px solid var(--c2); outline-offset:3px; border-radius:4px; }
+</style>
+</head>
+<body>
+
+<!-- ============================ HEADER ============================ -->
+<header id="site-header">
+  <div class="wrap nav">
+    <a href="#inicio" class="brand">Paula <b>Arias</b><i>.</i></a>
+
+    <div class="nav-right">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#sobre-mi"><span class="t" lang="es">Sobre mí</span><span class="t" lang="en">About</span></a></li>
+        <li><a href="#aptitudes"><span class="t" lang="es">Aptitudes</span><span class="t" lang="en">Expertise</span></a></li>
+        <li><a href="#portafolio"><span class="t" lang="es">Portafolio</span><span class="t" lang="en">Portfolio</span></a></li>
+        <li><a href="#experiencia"><span class="t" lang="es">Experiencia</span><span class="t" lang="en">Experience</span></a></li>
+        <li><a href="#contacto"><span class="t" lang="es">Contacto</span><span class="t" lang="en">Contact</span></a></li>
+      </ul>
+
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang-btn="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Menú" aria-expanded="false" aria-controls="navLinks">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================ HERO ============================ -->
+<section class="hero accent-2" id="inicio">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">
+          <span class="t" lang="es">Head of Paid Media · Comunicadora Social y Periodista</span>
+          <span class="t" lang="en">Head of Paid Media · Journalist &amp; Communications Specialist</span>
+        </p>
+
+        <h1>
+          <span class="t" lang="es">Estrategia digital que <span class="hl">conecta</span> y <span class="hl hl-5">convierte</span>.</span>
+          <span class="t" lang="en">Digital strategy that <span class="hl">connects</span> and <span class="hl hl-5">converts</span>.</span>
+        </h1>
+
+        <ul class="hero-roles">
+          <li>Head of Paid Media</li>
+          <li>Team Coordinator</li>
+          <li>Social Media Manager</li>
+          <li>Digital Project Manager</li>
+        </ul>
+
+        <p class="lead">
+          <span class="t" lang="es">Soy Paula Arias. Lidero equipos de diseño, edición y comunicación, y la pauta multiplataforma de marcas en Meta, TikTok y Google Ads. Seis años convirtiendo ideas en contenido, y contenido en resultados.</span>
+          <span class="t" lang="en">I'm Paula Arias. I lead design, editing and communications teams, and multi-platform paid media on Meta, TikTok and Google Ads. Six years turning ideas into content, and content into results.</span>
+        </p>
+
+        <div class="hero-actions">
+          <a href="#portafolio" class="btn btn-primary">
+            <span class="t" lang="es">Ver mi portafolio</span><span class="t" lang="en">See my portfolio</span>
+          </a>
+          <a href="https://www.linkedin.com/in/paula-andrea-arias/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.65h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76V21h-4v-5.6c0-1.34-.03-3.07-1.9-3.07-1.9 0-2.2 1.46-2.2 2.97V21h-4z"/>
+            </svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <!-- 👉 EDITAR: reemplaza este div por  <img src="foto.jpg" alt="Paula Arias"> -->
+      <div class="portrait-wrap">
+        <div class="portrait">
+          <span class="t" lang="es">Tu foto aquí</span><span class="t" lang="en">Your photo here</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="facts reveal">
+      <div class="fact accent-2">
+        <strong>6+</strong>
+        <span class="t" lang="es">años de experiencia profesional</span><span class="t" lang="en">years of professional experience</span>
+      </div>
+      <div class="fact accent-5">
+        <strong>3</strong>
+        <span class="t" lang="es">equipos que lidero: diseño, edición y comunicación</span><span class="t" lang="en">teams I lead: design, editing and communications</span>
+      </div>
+      <div class="fact accent-3">
+        <strong>15</strong>
+        <span class="t" lang="es">piezas en el portafolio, de guion a publicación</span><span class="t" lang="en">portfolio pieces, from script to publication</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TICKER ============================ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <ul>
+      <li class="accent-1">Paid Media Strategy</li>
+      <li class="accent-3">Performance Marketing</li>
+      <li class="accent-4">Social Media</li>
+      <li class="accent-5">Storytelling</li>
+      <li class="accent-6">Project Management</li>
+      <li class="accent-2">Crisis Management</li>
+      <li class="accent-3">Meta · TikTok · Google Ads</li>
+    </ul>
+    <ul>
+      <li class="accent-1">Paid Media Strategy</li>
+      <li class="accent-3">Performance Marketing</li>
+      <li class="accent-4">Social Media</li>
+      <li class="accent-5">Storytelling</li>
+      <li class="accent-6">Project Management</li>
+      <li class="accent-2">Crisis Management</li>
+      <li class="accent-3">Meta · TikTok · Google Ads</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================ SOBRE MI ============================ -->
+<section id="sobre-mi" class="section-dark accent-3">
+  <div class="wrap two-col reveal">
+    <div>
+      <p class="eyebrow"><span class="t" lang="es">Sobre mí</span><span class="t" lang="en">About me</span></p>
+      <h2>
+        <span class="t" lang="es">De pollito en el corral a <span class="hl">liderar el corral</span>.</span>
+        <span class="t" lang="en">From the new kid in the room to <span class="hl">leading the room</span>.</span>
+      </h2>
+    </div>
+
+    <div>
+      <p class="lead">
+        <span class="t" lang="es">Han pasado 6 años desde que me gradué en plena pandemia, una experiencia que fue un verdadero reto y una gran escuela de vida. Hoy lidero tres equipos: diseño, edición y comunicación.</span>
+        <span class="t" lang="en">Six years have passed since I graduated in the middle of the pandemic, a real challenge and a great school of life. Today I lead three teams: design, editing and communications.</span>
+      </p>
+      <p>
+        <span class="t" lang="es">A lo largo del camino he aprendido que la experiencia no solo te hace crecer, sino que también te revela cómo funciona realmente el mundo corporativo. Las herramientas que adquieres en un solo año son invaluables y, a riesgo de sonar repetitiva, cada tropiezo deja una enseñanza gigantesca.</span>
+        <span class="t" lang="en">Along the way I've learned that experience doesn't just make you grow, it shows you how the corporate world actually works. The tools you pick up in a single year are invaluable and, at the risk of sounding repetitive, every stumble leaves a huge lesson behind.</span>
+      </p>
+      <p>
+        <span class="t" lang="es">Mi carrera empezó con mis prácticas, donde era un pollito rodeada de gallos expertos. Ahora siento que soy una más del corral: pasé la etapa en la que podían hacerme sancocho, y hoy mi misión es liderar y seguir creciendo. Estoy lista para lo que viene, con los brazos abiertos y siempre con hambre de más conocimiento.</span>
+        <span class="t" lang="en">My career started with an internship, where I was the little chick surrounded by seasoned roosters. Now I feel like one of the flock: I'm past the stage where they could eat me alive, and today my mission is to lead and keep growing. I'm ready for what's next, arms open and always hungry for more.</span>
+      </p>
+
+      <p class="eyebrow" style="margin-top:2.8rem">
+        <span class="t" lang="es">Consejos legendarios de mis jefes</span><span class="t" lang="en">Legendary advice from my bosses</span>
+      </p>
+
+      <ul class="quotes">
+        <li><span class="t" lang="es">El diablo está en los detalles.</span><span class="t" lang="en">The devil is in the details.</span></li>
+        <li><span class="t" lang="es">No eres el centro del mundo, comete errores.</span><span class="t" lang="en">You're not the center of the world, go make mistakes.</span></li>
+        <li><span class="t" lang="es">Sal bien, pero no perfecto. Lanza el mínimo producto viable, somos humanos.</span><span class="t" lang="en">Ship it good, not perfect. Launch the MVP, we're human.</span></li>
+        <li><span class="t" lang="es">Revisa las cosas hasta 5 veces.</span><span class="t" lang="en">Check your work up to five times.</span></li>
+        <li><span class="t" lang="es">Desconfía de tu propio criterio.</span><span class="t" lang="en">Question your own judgment.</span></li>
+        <li><span class="t" lang="es">Siempre busca aprender; el peor error es creer que lo sabes todo.</span><span class="t" lang="en">Always keep learning; the worst mistake is thinking you know it all.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ APTITUDES ============================ -->
+<section id="aptitudes" class="accent-4">
+  <div class="wrap reveal">
+    <p class="eyebrow"><span class="t" lang="es">Aptitudes</span><span class="t" lang="en">Expertise</span></p>
+    <h2><span class="t" lang="es">En qué puedo <span class="hl">ayudarte</span></span><span class="t" lang="en">How I can <span class="hl">help</span></span></h2>
+
+    <div class="skills">
+      <article class="skill accent-1">
+        <span class="num">01</span>
+        <h3>Paid Media Strategy</h3>
+        <p>
+          <span class="t" lang="es">Pauta multiplataforma en Meta Ads, TikTok Ads y Google Ads, con ownership total sobre presupuestos, procesos y performance.</span>
+          <span class="t" lang="en">Multi-platform advertising across Meta Ads, TikTok Ads and Google Ads, with full ownership of budgets, processes and performance.</span>
+        </p>
+      </article>
+
+      <article class="skill accent-2">
+        <span class="num">02</span>
+        <h3>Performance Marketing</h3>
+        <p>
+          <span class="t" lang="es">Escalamiento y eficiencia: optimización de campañas, lectura de métricas y decisiones basadas en datos, no en corazonadas.</span>
+          <span class="t" lang="en">Scaling and efficiency: campaign optimization, metric reading and decisions based on data, not hunches.</span>
+        </p>
+      </article>
+
+      <article class="skill accent-3">
+        <span class="num">03</span>
+        <h3><span class="t" lang="es">Liderazgo de equipos</span><span class="t" lang="en">Team leadership</span></h3>
+        <p>
+          <span class="t" lang="es">Coordinación de los equipos de diseño, edición y comunicación: procesos claros, entregables a tiempo y una misma voz creativa.</span>
+          <span class="t" lang="en">Coordinating design, editing and communications teams: clear processes, on-time deliverables and one creative voice.</span>
+        </p>
+      </article>
+
+      <article class="skill accent-4">
+        <span class="num">04</span>
+        <h3><span class="t" lang="es">Guion y producción</span><span class="t" lang="en">Script &amp; production</span></h3>
+        <p>
+          <span class="t" lang="es">Guion literario y técnico, locución en off, subtitulado y edición audiovisual: de la idea a la pieza publicada.</span>
+          <span class="t" lang="en">Creative and technical scripts, voiceover, subtitling and video editing: from the idea to the published piece.</span>
+        </p>
+      </article>
+
+      <article class="skill accent-5">
+        <span class="num">05</span>
+        <h3><span class="t" lang="es">Redacción y diseño</span><span class="t" lang="en">Copywriting &amp; design</span></h3>
+        <p>
+          <span class="t" lang="es">Copies en español e inglés con criterio periodístico, acompañados de piezas gráficas, carruseles y animación.</span>
+          <span class="t" lang="en">Copy in Spanish and English with journalistic judgment, paired with graphics, carousels and animation.</span>
+        </p>
+      </article>
+
+      <article class="skill accent-6">
+        <span class="num">06</span>
+        <h3><span class="t" lang="es">Comunicación y crisis</span><span class="t" lang="en">Comms &amp; crisis</span></h3>
+        <p>
+          <span class="t" lang="es">Comunicación interna y externa, gestión de medios y manejo de crisis en redes para proteger la imagen de marca.</span>
+          <span class="t" lang="en">Internal and external communications, media relations and social media crisis management to protect brand image.</span>
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PORTAFOLIO ============================
+     👉 Para agregar una pieza: copia un <li class="project accent-X"> completo.
+        - accent-1 ... accent-6 = color de la tarjeta
+        - data-cat  = una o varias categorías separadas por espacio.
+                      Valores: diseno · video · guion · copy · camara · crisis
+        - data-media = archivo del video o la imagen, guardado en esta misma carpeta.
+                       .mp4 → se reproduce en la tarjeta y al hacer clic se abre grande.
+                       .jpg / .png → se muestra la imagen.
+                       Si el archivo todavía no existe, la tarjeta muestra su ícono
+                       de color y todo sigue funcionando igual.
+     ================================================================= -->
+<section id="portafolio" class="section-blush accent-6">
+  <div class="wrap reveal">
+    <p class="eyebrow"><span class="t" lang="es">Portafolio</span><span class="t" lang="en">Portfolio</span></p>
+    <h2><span class="t" lang="es">Trabajos <span class="hl">representativos</span></span><span class="t" lang="en">Selected <span class="hl">work</span></span></h2>
+    <p class="lead" style="margin-top:1.2rem">
+      <span class="t" lang="es">Quince piezas reales, organizadas por tipo de trabajo. Cada tarjeta abre la publicación original en Instagram.</span>
+      <span class="t" lang="en">Fifteen real pieces, organized by type of work. Each card opens the original Instagram post.</span>
+    </p>
+
+    <div class="filters" role="group" aria-label="Filtros">
+      <button class="filter accent-6" data-filter="all" aria-pressed="true"><span class="t" lang="es">Todos</span><span class="t" lang="en">All</span></button>
+      <button class="filter accent-1" data-filter="diseno" aria-pressed="false"><span class="t" lang="es">Diseño gráfico</span><span class="t" lang="en">Graphic design</span></button>
+      <button class="filter accent-2" data-filter="video" aria-pressed="false"><span class="t" lang="es">Edición audiovisual</span><span class="t" lang="en">Video editing</span></button>
+      <button class="filter accent-3" data-filter="guion" aria-pressed="false"><span class="t" lang="es">Guion y locución</span><span class="t" lang="en">Script &amp; voiceover</span></button>
+      <button class="filter accent-4" data-filter="copy" aria-pressed="false"><span class="t" lang="es">Redacción</span><span class="t" lang="en">Copywriting</span></button>
+      <button class="filter accent-5" data-filter="camara" aria-pressed="false"><span class="t" lang="es">En cámara</span><span class="t" lang="en">On camera</span></button>
+      <button class="filter accent-2" data-filter="crisis" aria-pressed="false"><span class="t" lang="es">Gestión de crisis</span><span class="t" lang="en">Crisis management</span></button>
+    </div>
+
+    <ul class="projects" id="projects">
+
+      <!-- 01 -->
+      <li class="project accent-5" data-cat="camara" data-media="videos/01-presentacion-premio-artes-visuales.mp4">
+        <div class="project-thumb">
+          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg>
+          <span class="media-badge">Reel</span>
+        </div>
+        <div class="project-body">
+          <p class="project-cat"><span class="t" lang="es">Presentación en cámara</span><span class="t" lang="en">On-camera hosting</span></p>
+          <h3><span class="t" lang="es">Premio Iberoamericano de Artes Visuales</span><span class="t" lang="en">Ibero-American Visual Arts Award</span></h3>
+          <p><span class="t" lang="es">Presentación frente a cámara para la convocatoria del premio, con guion y ritmo cuidados para sostener la atención.</span><span class="t" lang="en">On-camera hosting for the award's open call, with script and pacing built to hold attention.</span></p>
+          <a class="project-link" href="https://www.instagram.com/reel/C2QRdrDvbII/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
+        </div>
+      </li>
+
+      <!-- 02 -->
+      <li class="project accent-2" data-cat="video copy" data-media="videos/02-edicion-smeat-and-hueso.mp4">
+        <div class="project-thumb">
+          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+          <span class="media-badge">Reel</span>
+        </div>
+        <div class="project-body">
+          <p class="project-cat"><span class="t" lang="es">Edición · Copy</span><span class="t" lang="en">Editing · Copy</span></p>
+          <h3><span class="t" lang="es">Acompañamiento de edición · Smeat and Hueso</span><span class="t" lang="en">Editing direction · Smeat and Hueso</span></h3>
+          <p><span class="t" lang="es">Dirección del montaje y de los copies que acompañan la pieza, cuidando el tono y el ritmo de la marca.</span><span class="t" lang="en">Directing the edit and the copy around the piece, watching the brand's tone and pacing.</span></p>
+          <a class="project-link" href="https://www.instagram.com/reel/C-_EZDMJWIH/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
+        </div>
+      </li>
+
+      <!-- 03 -->
+      <li class="project accent-2" data-cat="video copy" data-media="videos/03-guia-edicion-parrillada-colombiana.mp4">
+        <div class="project-thumb">
+          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+          <span class="media-badge">Reel</span>
+        </div>
+        <div class="project-body">
+          <p class="project-cat"><span class="t" lang="es">Edición · Copy</span><span class="t" lang="en">Editing · Copy</span></p>
+          <h3><span class="t" lang="es">Guía de edición · La Parrillada Colombiana</span><span class="t" lang="en">Editing direction · La Parrillada Colombiana</span></h3>
+          <p><span class="t" lang="es">Construcción de la pieza desde el concepto y guía al equipo de edición hasta la versión final.</span><span class="t" lang="en">Building the piece from concept and guiding the editing team through to the final cut.</span></p>
+          <a class="project-link" href="https://www.instagram.com/reel/C_DqNmFJfpg/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
+        </div>
+      </li>
+
+      <!-- 04 -->
+      <li class="project accent-1" data-cat="diseno copy" data-media="imagenes/04-cita-cerlalc.jpg">
+        <div class="project-thumb">
+          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="9.5" r="1.2"/><circle cx="15" cy="9.5" r="1.2"/><circle cx="9.5" cy="15" r="1.2"/></svg>
+          <span class="media-badge">Post</span>
+        </div>
+        <div class="project-body">
+          <p class="project-cat"><span class="t" lang="es">Copy · Diseño</span><span class="t" lang="en">Copy · Design</span></p>
+          <h3><span class="t" lang="es">Post sobre bibliotecas · Cerlalc</span><span class="t" lang="en">Libraries post · Cerlalc</span></h3>
+          <p><span class="t" lang="es">Construcción y guía de la pieza: selección de la cita de la dirección, jerarquía tipográfica y créditos sobre la imagen.</span><span class="t" lang="en">Building and directing the piece: selecting the quote from the director, type hierarchy and credits over the image.</span></p>
+          <a class="project-link" href="https://www.instagram.com/p/DAyZpxqRaQZ/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
+        </div>
+      </li>
+
+      <!-- 05 -->
+      <li class="project accent-3" data-cat="guion" data-media="videos/05-seminario-primera-infancia.mp4">
+        <div class="project-thumb">
+          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+          <span class="media-badge">Reel</span>
+        </div>
+        <div class="project-body">
+          <p class="project-cat">EAFIT · OEI</p>
+          <h3><span class="t" lang="es">III Seminario Iberoamericano de Primera Infancia</span><span class="t" lang="en">3rd Ibero-American Early Childhood Seminar</span></h3>
+          <p><span class="t" lang="es">Creación del guion y acompañamiento a los equipos de comunicación de EAFIT y la OEI para la difusión del seminario.</span><span class="t" lang="en">Script writing and hands-on direction for the communications teams at EAFIT and OEI to promote the seminar.</span></p>
+          <a class="project-link" href="https://www.instagram.com/reel/C-nNPLqpuHM/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
+        </div>
+      </li>
+
+      <!-- 06 -->
+      <li class="project accent-2" data-cat="video" data-media="videos/06-edicion-paula-demattia.mp4">
+        <div class="project-thumb">
+          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="m15 10 5-3v10l-5-3z"/><rect x="2" y="6" width="13" height="12" rx="2"/></svg>
+          <span class="media-badge">Reel</span>
+        </div>
+        <div class="project-body">
+          <p class="project-cat"><span class="t" lang="es">Edición audiovisual</span><span class="t" lang="en">Video editing</span></p>
+          <h3><span class="t" lang="es">Edición audiovisual · Paula DeMattia</span><span class="t" lang="en">Video editing · Paula DeMattia</span></h3>
+          <p><span class="t" lang="es">Montaje, ritmo y musicalización de una pieza pensada para el consumo en vertical.</span><span class="t" lang="en">Editing, pacing and sound design for a piece built for vertical consumption.</span></p>
+          <a class="project-link" href="https://www.instagram.com/reel/DDX0auQJAkm/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
+        </div>
+      </li>
+
+      <!-- 07 -->
+      <li class="project accent-1" data-cat="diseno copy" data-carrusel data-media="imagenes/carrusel-zodiaco-demattia/01.jpg">
+        <div class="project-thumb">
+          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M4 8v8M20 8v8"/></svg>
+          <span class="media-badge">Carrusel</span>
+        </div>
+        <div class="project-body">
+          <p class="project-cat"><span class="t" lang="es">Carrusel · Copy · Diseño</span><span class="t" lang="en">Carousel · Copy · Design</span></p>
+          <h3><span class="t" lang="es">Signos del zodiaco migratorios · Paula Demattia</span><span class="t" lang="en">Immigration zodiac signs · Paula Demattia</span></h3>
+          <p><span class="t" lang="es">Concepto, copy y diseño de un carrusel que traduce trámites migratorios a humor: un signo por lámina, con jerarquía visual que sostiene la lectura hasta el final.</span><span class="t" lang="en">Concept, copy and design for a carousel that turns immigration paperwork into humor: one sign per slide, with a visual hierarchy that carries the reader to the end.</span></p>
+          <a class="project-link" href="https://www.instagram.com/p/DDpaX1BptRD/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
+        </div>
+      </li>
+
+      <!-- 08 -->
+      <li class="project accent-1" data-cat="diseno copy" data-media="imagenes/08-diseno-textos.jpg">
+        <div class="project-thumb">
+          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M12 19l7-7-4-4-7 7v4z"/><path d="M15 5l4 4"/><path d="M4 20h6"/></svg>
+          <span class="media-badge">Post</span>
+        </div>
+        <div class="project-body">
+          <p class="project-cat"><span class="t" lang="es">Diseño · Redacción</span><span class="t" lang="en">Design · Copy</span></p>
+          <h3><span class="t" lang="es">Acompañamiento en diseño y textos</span><span class="t" lang="en">Design and copy direction</span></h3>
+          <p><span class="t" lang="es">Dirección del equipo de diseño y redacción de los textos de la publicación.</span><span class="t" lang="en">Directing the design team and writing the copy for the post.</span></p>
+          <a class="project-link" href="https://www.instagram.com/p/DKIFxm3Sn8s/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
+        </div>
+      </li>
+
+      <!-- 09 -->
+      <li class="project accent-3" data-cat="guion video" data-media="videos/09-guion-tecnico-mezcaluna.mp4">
+        <div class="project-thumb">
+          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 15h5M14 15h4"/></svg>
+          <span class="media-badge">Reel</span>
+        </div>
+        <div class="project-body">
+          <p class="project-cat"><span class="t" lang="es">Guion técnico · Edición</span><span class="t" lang="en">Technical script · Editing</span></p>
+          <h3><span class="t" lang="es">Guion técnico y edición · Mezcaluna</span><span class="t" lang="en">Technical script and editing · Mezcaluna</span></h3>
+          <p><span class="t" lang="es">Guion técnico de la pieza y acompañamiento al equipo de edición hasta el corte final.</span><span class="t" lang="en">Technical script for the piece plus hands-on support to the editing team through final cut.</span></p>
+          <a class="project-link" href="https://www.instagram.com/reel/DC1y0Vup_4w/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
+        </div>
+      </li>
+
+      <!-- 10 -->
+      <li class="project accent-4" data-cat="copy diseno" data-media="imagenes/10-textos-bilingues.jpg">
+        <div class="project-thumb">
+          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 6h10M5 6c0 6-2 9-2 9M8 6c0 5 3 8 6 9"/><path d="M13 20l4-9 4 9M14.5 17h5"/></svg>
+          <span class="media-badge">Post</span>
+        </div>
+        <div class="project-body">
+          <p class="project-cat"><span class="t" lang="es">Bilingüe · Diseño</span><span class="t" lang="en">Bilingual · Design</span></p>
+          <h3><span class="t" lang="es">Textos en español e inglés</span><span class="t" lang="en">Copy in Spanish and English</span></h3>
+          <p><span class="t" lang="es">Redacción bilingüe acompañada de diseño gráfico, manteniendo la misma voz en los dos idiomas.</span><span class="t" lang="en">Bilingual copywriting paired with graphic design, holding one voice across both languages.</span></p>
+          <a class="project-link" href="https://www.instagram.com/p/DHMpvRmu0Wr/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
+        </div>
+      </li>
+
+      <!-- 11 -->
+      <li class="project accent-1" data-cat="diseno" data-media="imagenes/11-contenido-guia-grafica.jpg">
+        <div class="project-thumb">
+          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18 4.5 4.5 0 0 0 0-9 4.5 4.5 0 0 1 0-9z"/></svg>
+          <span class="media-badge">Post</span>
+        </div>
+        <div class="project-body">
+          <p class="project-cat"><span class="t" lang="es">Contenido · Diseño</span><span class="t" lang="en">Content · Design</span></p>
+          <h3><span class="t" lang="es">Creación de contenido y guía gráfica</span><span class="t" lang="en">Content creation and design direction</span></h3>
+          <p><span class="t" lang="es">Desarrollo del contenido y guía al equipo de diseño para llevarlo a la pieza final.</span><span class="t" lang="en">Content development plus guidance to the design team to take it to the final piece.</span></p>
+          <a class="project-link" href="https://www.instagram.com/p/DKNuyN8tZHD/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
+        </div>
+      </li>
+
+      <!-- 12 -->
+      <li class="project accent-5" data-cat="camara video" data-media="videos/12-presentacion-votacion-premio.mp4">
+        <div class="project-thumb">
+          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg>
+          <span class="media-badge">Reel</span>
+        </div>
+        <div class="project-body">
+          <p class="project-cat"><span class="t" lang="es">En cámara · Edición</span><span class="t" lang="en">On camera · Editing</span></p>
+          <h3><span class="t" lang="es">Votación del Premio Iberoamericano de Artes Visuales</span><span class="t" lang="en">Ibero-American Visual Arts Award voting</span></h3>
+          <p><span class="t" lang="es">De la grabación al montaje: presentación frente a cámara y edición de la pieza que explica el proceso de votación.</span><span class="t" lang="en">From shoot to cut: on-camera hosting and editing of the piece explaining the voting process.</span></p>
+          <a class="project-link" href="https://www.instagram.com/reel/C0heiFkJkMz/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
+        </div>
+      </li>
+
+      <!-- 13 -->
+      <li class="project accent-2" data-cat="crisis video" data-media="videos/13-crisis-smeat-and-hueso.mp4">
+        <div class="project-thumb">
+          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 9v5M12 17h.01"/></svg>
+          <span class="media-badge">Reel</span>
+        </div>
+        <div class="project-body">
+          <p class="project-cat"><span class="t" lang="es">Gestión de crisis</span><span class="t" lang="en">Crisis management</span></p>
+          <h3><span class="t" lang="es">Respuesta a comentarios negativos · Smeat and Hueso</span><span class="t" lang="en">Answering negative comments · Smeat and Hueso</span></h3>
+          <p><span class="t" lang="es">Construcción, guion, planos y edición del video de respuesta a comentarios negativos, sin perder el tono de marca.</span><span class="t" lang="en">Concept, script, shot list and edit of the video answering negative comments, without losing the brand's tone.</span></p>
+          <a class="project-link" href="https://www.instagram.com/reel/DE5dR_YqeJd/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
+        </div>
+      </li>
+
+      <!-- 14 -->
+      <li class="project accent-3" data-cat="guion" data-media="videos/14-guion-locucion.mp4">
+        <div class="project-thumb">
+          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 12h3l2-5 3 10 2.5-7 2 4h5"/></svg>
+          <span class="media-badge">Reel</span>
+        </div>
+        <div class="project-body">
+          <p class="project-cat"><span class="t" lang="es">Guion · Locución</span><span class="t" lang="en">Script · Voiceover</span></p>
+          <h3><span class="t" lang="es">Guion, locución en off y guion técnico</span><span class="t" lang="en">Script, voiceover and technical script</span></h3>
+          <p><span class="t" lang="es">Pieza completa: guion literario, guion técnico y locución en off con voz propia.</span><span class="t" lang="en">A full piece: creative script, technical script and voiceover in my own voice.</span></p>
+          <a class="project-link" href="https://www.instagram.com/reel/DGrNl6PMbDG/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
+        </div>
+      </li>
+
+      <!-- 15 -->
+      <li class="project accent-6" data-cat="guion" data-media="videos/15-guion-tecnico-ia.mp4">
+        <div class="project-thumb">
+          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="5" y="8" width="14" height="10" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5"/></svg>
+          <span class="media-badge">Reel</span>
+        </div>
+        <div class="project-body">
+          <p class="project-cat"><span class="t" lang="es">Guion técnico · IA</span><span class="t" lang="en">Technical script · AI</span></p>
+          <h3><span class="t" lang="es">Guion técnico con voz en off por IA</span><span class="t" lang="en">Technical script with AI voiceover</span></h3>
+          <p><span class="t" lang="es">Experimentación con voz generada por IA sobre un guion técnico escrito y cronometrado a mano.</span><span class="t" lang="en">Experimenting with an AI-generated voice over a technical script written and timed by hand.</span></p>
+          <a class="project-link" href="https://www.instagram.com/reel/DK2FZf_xkMS/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
+        </div>
+      </li>
+
+    </ul>
+
+    <!-- 👉 EDITAR: aclaración sobre la calidad de los videos -->
+    <p class="note">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01" stroke-linecap="round"/>
+      </svg>
+      <span>
+        <span class="t" lang="es"><strong>Sobre la calidad de los videos:</strong> las piezas de este portafolio están comprimidas en baja calidad, que es el formato que se usa para subida web y permite que la página cargue rápido. Todos los proyectos se trabajan y se entregan en <strong>4K</strong>, en MP4 o AVI según lo que solicite cada cliente.</span>
+        <span class="t" lang="en"><strong>About the video quality:</strong> the pieces in this portfolio are compressed to low quality, the format used for web upload so the page loads fast. Every project is produced and delivered in <strong>4K</strong>, as MP4 or AVI depending on each client's request.</span>
+      </span>
+    </p>
+  </div>
+</section>
+
+<!-- ============================ EXPERIENCIA ============================ -->
+<section id="experiencia" class="section-sand accent-5">
+  <div class="wrap reveal">
+    <p class="eyebrow"><span class="t" lang="es">Trayectoria</span><span class="t" lang="en">Career</span></p>
+    <h2><span class="t" lang="es">Experiencia <span class="hl">profesional</span></span><span class="t" lang="en">Professional <span class="hl">experience</span></span></h2>
+
+    <div class="timeline">
+
+      <article class="job accent-2">
+        <p class="job-company">Supernova International Agency</p>
+
+        <div class="role">
+          <h3>Head of Paid Media <span class="badge-now"><span class="t" lang="es">Actual</span><span class="t" lang="en">Current</span></span></h3>
+          <p class="job-meta">
+            <span class="t" lang="es">Feb 2026 — Actualidad</span><span class="t" lang="en">Feb 2026 — Present</span>
+            <span class="dot">·</span>
+            <span class="t" lang="es">Nueva York, Estados Unidos</span><span class="t" lang="en">New York, United States</span>
+          </p>
+          <p>
+            <span class="t" lang="es">Lidero la pauta multiplataforma (Meta Ads, TikTok Ads y Google Ads) para múltiples marcas, con ownership total sobre presupuestos, procesos y performance, enfocada en escalamiento y eficiencia.</span>
+            <span class="t" lang="en">I lead multi-platform paid media (Meta Ads, TikTok Ads and Google Ads) for multiple brands, with full ownership of budgets, processes and performance, focused on scaling and efficiency.</span>
+          </p>
+        </div>
+
+        <div class="role">
+          <h3>Project Manager</h3>
+          <p class="job-meta">
+            <span class="t" lang="es">Ene 2025 — Feb 2026</span><span class="t" lang="en">Jan 2025 — Feb 2026</span>
+            <span class="dot">·</span>
+            <span class="t" lang="es">Nueva York, Estados Unidos</span><span class="t" lang="en">New York, United States</span>
+          </p>
+          <p>
+            <span class="t" lang="es">El puente entre la estrategia y la ejecución: piezas gráficas, campañas, videos estratégicos y perfiles optimizados. Los project managers somos el cerebro operativo: analizamos, conectamos, priorizamos y movemos los hilos para que todo fluya.</span>
+            <span class="t" lang="en">The bridge between strategy and execution: graphics, campaigns, strategic video and optimized profiles. Project managers are the operational brain: we analyze, connect, prioritize and pull the strings so everything runs.</span>
+          </p>
+        </div>
+
+        <div class="role">
+          <h3>Social Media Manager</h3>
+          <p class="job-meta">
+            <span class="t" lang="es">Oct 2024 — Mar 2025</span><span class="t" lang="en">Oct 2024 — Mar 2025</span>
+            <span class="dot">·</span>
+            <span class="t" lang="es">Nueva York, Estados Unidos</span><span class="t" lang="en">New York, United States</span>
+          </p>
+          <p>
+            <span class="t" lang="es">Lideré los equipos de comunicación, diseño y edición para crear estrategias digitales que dejan huella. Acompañé a los clientes en el manejo de crisis y la protección de su imagen, manteniendo su presencia firme y auténtica en cada espacio digital.</span>
+            <span class="t" lang="en">I led the communications, design and editing teams to build digital strategies that leave a mark. I supported clients through crisis management and brand-image protection, keeping their presence steady and authentic across every digital space.</span>
+          </p>
+        </div>
+      </article>
+
+      <article class="job accent-3">
+        <p class="job-company"><span class="t" lang="es">Profesional independiente · Freelance</span><span class="t" lang="en">Independent professional · Freelance</span></p>
+        <h3><span class="t" lang="es">Comunicación y contenido digital</span><span class="t" lang="en">Communications &amp; digital content</span></h3>
+        <p class="job-meta"><span class="t" lang="es">Sep 2020 — Ene 2025 · 4 años 5 meses</span><span class="t" lang="en">Sep 2020 — Jan 2025 · 4 yrs 5 mos</span></p>
+        <p>
+          <span class="t" lang="es">Creación de piezas de comunicación únicas: video, publicaciones, reels y contenido que conecta con la audiencia. Además, corrección de trabajos de grado y asesoría en escritura de tesis y artículos científicos en áreas como arquitectura, derecho, biología, teología e ingeniería.</span>
+          <span class="t" lang="en">Creating distinctive communication pieces: video, social posts, reels and content that connects with the audience. Also proofreading undergraduate theses and advising on academic writing across architecture, law, biology, theology and engineering.</span>
+        </p>
+      </article>
+
+      <article class="job accent-4">
+        <p class="job-company">CERLALC — UNESCO</p>
+        <h3><span class="t" lang="es">Profesional senior en Comunicaciones</span><span class="t" lang="en">Senior Communications Specialist</span></h3>
+        <p class="job-meta"><span class="t" lang="es">Oct 2023 — Dic 2024 · Bogotá, Colombia</span><span class="t" lang="en">Oct 2023 — Dec 2024 · Bogotá, Colombia</span></p>
+        <p>
+          <span class="t" lang="es">Estrategia y ejecución de comunicaciones para fortalecer la difusión de iniciativas culturales y educativas en Iberoamérica, dentro de un Centro de Categoría 2 bajo los auspicios de la Unesco. Contenido digital para redes, campañas, gestión de medios y cobertura de eventos.</span>
+          <span class="t" lang="en">Communications strategy and execution to amplify cultural and educational initiatives across Ibero-America, within a UNESCO Category 2 Centre. Digital content for social media, campaigns, media relations and event coverage.</span>
+        </p>
+      </article>
+
+      <article class="job accent-5">
+        <p class="job-company">FG Capital Investments</p>
+        <h3><span class="t" lang="es">Profesional de Comunicaciones</span><span class="t" lang="en">Communications Specialist</span></h3>
+        <p class="job-meta"><span class="t" lang="es">Jun 2021 — Sep 2023 · 2 años 4 meses</span><span class="t" lang="en">Jun 2021 — Sep 2023 · 2 yrs 4 mos</span></p>
+        <p>
+          <span class="t" lang="es">Establecí procesos y protocolos para la seguridad y privacidad de los datos de los clientes, creé plantillas para todos los formatos corporativos y traduje la información financiera a un lenguaje accesible. Comunicación interna y externa clara y alineada.</span>
+          <span class="t" lang="en">Built processes and protocols for client data security and privacy, created templates for every corporate format, and translated financial information into accessible language. Clear, aligned internal and external communications.</span>
+        </p>
+      </article>
+
+      <article class="job accent-6">
+        <p class="job-company">Universidad Sergio Arboleda</p>
+        <h3><span class="t" lang="es">Líder de relacionamiento · Marketing Educativo</span><span class="t" lang="en">Relationship Lead · Education Marketing</span></h3>
+        <p class="job-meta"><span class="t" lang="es">Feb 2021 — Sep 2021 · 8 meses</span><span class="t" lang="en">Feb 2021 — Sep 2021 · 8 mos</span></p>
+        <p>
+          <span class="t" lang="es">Gestión de leads y transmisión de la visión y los pilares estratégicos de la universidad. Talleres de orientación vocacional a nivel nacional, piezas gráficas de comunicación interna y gestión de campañas y eventos institucionales.</span>
+          <span class="t" lang="en">Lead management and communication of the university's vision and strategic pillars. Nationwide vocational guidance workshops, internal communication design, and institutional campaign and event management.</span>
+        </p>
+      </article>
+
+      <article class="job accent-1">
+        <p class="job-company">OutPLEX</p>
+        <h3><span class="t" lang="es">Agente de servicio al cliente bilingüe</span><span class="t" lang="en">Bilingual Customer Service Agent</span></h3>
+        <p class="job-meta"><span class="t" lang="es">Sep 2020 — Feb 2021 · Bogotá, Colombia</span><span class="t" lang="en">Sep 2020 — Feb 2021 · Bogotá, Colombia</span></p>
+        <p>
+          <span class="t" lang="es">Atención al cliente y comunicación escrita en inglés, con foco en transmitir mensajes claros y efectivos y en el dominio de los procesos internos y externos de la empresa.</span>
+          <span class="t" lang="en">Customer service and written communication in English, focused on clear, effective messaging and mastery of the company's internal and external processes.</span>
+        </p>
+      </article>
+
+      <article class="job accent-2">
+        <p class="job-company">Itaú Colombia</p>
+        <h3><span class="t" lang="es">Practicante de Comunicaciones</span><span class="t" lang="en">Communications Intern</span></h3>
+        <p class="job-meta"><span class="t" lang="es">Jul 2019 — Dic 2019 · Bogotá, Colombia</span><span class="t" lang="en">Jul 2019 — Dec 2019 · Bogotá, Colombia</span></p>
+        <p>
+          <span class="t" lang="es">Creación de piezas gráficas para la comunicación interna del banco con su respectivo manual de marca, y liderazgo del periódico semanal «Acontece». Redacción de noticias económicas y financieras y uso de la suite de Adobe.</span>
+          <span class="t" lang="en">Designed internal communication pieces for the bank following brand guidelines, and led the weekly newspaper "Acontece". Wrote economic and financial news and worked across the Adobe suite.</span>
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================ EDUCACION ============================ -->
+<section id="educacion" class="section-dark accent-1">
+  <div class="wrap reveal">
+    <p class="eyebrow"><span class="t" lang="es">Formación</span><span class="t" lang="en">Education</span></p>
+    <h2><span class="t" lang="es">Educación y certificaciones</span><span class="t" lang="en">Education &amp; certifications</span></h2>
+
+    <div class="edu-grid">
+      <article class="edu-card accent-3">
+        <p class="job-company">Universidad Sergio Arboleda</p>
+        <h3><span class="t" lang="es">Comunicadora Social y Periodista</span><span class="t" lang="en">BA in Social Communication &amp; Journalism</span></h3>
+        <p class="job-meta"><span class="t" lang="es">Estudios sobre comunicación y medios · 2015 — 2020</span><span class="t" lang="en">Communication and media studies · 2015 — 2020</span></p>
+      </article>
+
+      <article class="edu-card accent-4">
+        <p class="job-company">Coderhouse</p>
+        <h3><span class="t" lang="es">Carrera de Desarrollo UX/UI</span><span class="t" lang="en">UX/UI Development Program</span></h3>
+        <p class="job-meta"><span class="t" lang="es">Páginas web, contenido digital y recursos informáticos · Sep 2023 — Ene 2026</span><span class="t" lang="en">Web, digital content and computing resources · Sep 2023 — Jan 2026</span></p>
+      </article>
+
+      <article class="edu-card accent-1">
+        <p class="job-company"><span class="t" lang="es">Certificaciones</span><span class="t" lang="en">Certifications</span></p>
+        <h3><span class="t" lang="es">Herramientas y diseño</span><span class="t" lang="en">Tools &amp; design</span></h3>
+        <ul class="certs">
+          <li>Photoshop</li>
+          <li>Illustrator</li>
+          <li><span class="t" lang="es">Diseño UX/UI</span><span class="t" lang="en">UX/UI Design</span></li>
+          <li>Meta Ads</li>
+          <li>TikTok Ads</li>
+          <li>Google Ads</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CONTACTO ============================ -->
+<section id="contacto" class="section-blush accent-2">
+  <div class="wrap contact reveal">
+    <p class="eyebrow center"><span class="t" lang="es">Contacto</span><span class="t" lang="en">Contact</span></p>
+    <h2><span class="t" lang="es">¿Trabajamos <span class="hl">juntos</span>?</span><span class="t" lang="en">Shall we work <span class="hl">together</span>?</span></h2>
+    <p class="lead">
+      <span class="t" lang="es">Cuéntame sobre tu marca, tu proyecto o la vacante que tienes en mente. La conversación empieza en LinkedIn.</span>
+      <span class="t" lang="en">Tell me about your brand, your project or the role you have in mind. The conversation starts on LinkedIn.</span>
+    </p>
+
+    <a class="contact-handle" href="https://www.linkedin.com/in/paula-andrea-arias/" target="_blank" rel="noopener noreferrer">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.65h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76V21h-4v-5.6c0-1.34-.03-3.07-1.9-3.07-1.9 0-2.2 1.46-2.2 2.97V21h-4z"/>
+      </svg>
+      /in/paula-andrea-arias
+    </a>
+
+    <div class="contact-actions">
+      <a class="btn btn-primary" href="https://www.linkedin.com/in/paula-andrea-arias/" target="_blank" rel="noopener noreferrer">
+        <span class="t" lang="es">Conectar en LinkedIn</span><span class="t" lang="en">Connect on LinkedIn</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ REPRODUCTOR (se abre al hacer clic en una pieza) ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Reproductor">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Anterior">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Siguiente">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <div id="lightboxMedia"></div>
+    <p class="lightbox-caption"><span id="lightboxCaption"></span><span class="lightbox-counter" id="lightboxCounter"></span></p>
+  </div>
+</div>
+
+<!-- ============================ FOOTER ============================ -->
+<footer>
+  <div class="wrap footer-inner">
+    <p>© <span id="year">2026</span> Paula Andrea Arias Castaño</p>
+    <ul class="footer-links">
+      <li><a href="https://www.linkedin.com/in/paula-andrea-arias/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="#inicio"><span class="t" lang="es">Volver arriba</span><span class="t" lang="en">Back to top</span></a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+// ---------- Idioma ES / EN ----------
+const TITLES = {
+  es: 'Paula Arias — Head of Paid Media & Comunicadora Social',
+  en: 'Paula Arias — Head of Paid Media & Communications Specialist'
+};
+const langButtons = document.querySelectorAll('[data-lang-btn]');
+
+function setLang(lang){
+  document.documentElement.setAttribute('data-lang', lang);
+  document.documentElement.setAttribute('lang', lang);
+  document.title = TITLES[lang];
+  langButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.langBtn === lang)));
+  try { localStorage.setItem('paula-lang', lang); } catch(e){}
+}
+langButtons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.langBtn)));
+
+let saved = null;
+try { saved = localStorage.getItem('paula-lang'); } catch(e){}
+setLang(saved || ((navigator.language || 'es').toLowerCase().startsWith('en') ? 'en' : 'es'));
+
+// ---------- Año del footer ----------
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// ---------- Borde del header al hacer scroll ----------
+const header = document.getElementById('site-header');
+const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+onScroll();
+window.addEventListener('scroll', onScroll, { passive:true });
+
+// ---------- Menú móvil ----------
+const toggle = document.getElementById('navToggle');
+const links  = document.getElementById('navLinks');
+toggle.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', String(open));
+});
+links.addEventListener('click', (e) => {
+  if (e.target.closest('a')) { links.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); }
+});
+
+// ---------- Filtros del portafolio ----------
+// data-cat puede tener varias categorías separadas por espacio.
+const filters  = document.querySelectorAll('.filter');
+const projects = document.querySelectorAll('#projects .project');
+filters.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const value = btn.dataset.filter;
+    filters.forEach(f => f.setAttribute('aria-pressed', String(f === btn)));
+    projects.forEach(p => {
+      const cats = (p.dataset.cat || '').split(/\s+/);
+      p.classList.toggle('is-hidden', value !== 'all' && !cats.includes(value));
+    });
+  });
+});
+
+// ---------- Videos e imágenes del portafolio ----------
+// Lee el atributo data-media de cada tarjeta. Si el archivo existe, lo muestra
+// y activa el reproductor; si no existe, la tarjeta se queda con su ícono.
+const ES_VIDEO = /\.(mp4|webm|ogv|mov|m4v)$/i;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const lightbox     = document.getElementById('lightbox');
+const lightboxBox  = document.getElementById('lightboxMedia');
+const lightboxCap  = document.getElementById('lightboxCaption');
+const lightboxNum  = document.getElementById('lightboxCounter');
+const lightboxX    = document.getElementById('lightboxClose');
+const lightboxPrev = document.getElementById('lightboxPrev');
+const lightboxNext = document.getElementById('lightboxNext');
+let   lastFocused  = null;
+let   slides       = [];   // rutas de la pieza abierta (1 sola, o todas las del carrusel)
+let   slideIndex   = 0;
+let   slideIsVideo = false;
+
+function renderSlide(alt){
+  lightboxBox.innerHTML = '';
+  const node = document.createElement(slideIsVideo ? 'video' : 'img');
+  if (slideIsVideo) {
+    node.controls = true; node.autoplay = true; node.playsInline = true;
+    node.setAttribute('playsinline', '');
+  } else {
+    node.alt = alt;
+  }
+  node.src = slides[slideIndex];
+  lightboxBox.appendChild(node);
+  lightboxNum.textContent = (slideIndex + 1) + ' / ' + slides.length;
+}
+
+function moveSlide(step){
+  if (slides.length < 2) return;
+  slideIndex = (slideIndex + step + slides.length) % slides.length;
+  renderSlide(lightboxBox.querySelector('img')?.alt || '');
+}
+
+function openLightbox(list, isVideo, titleEl, igHref){
+  lastFocused  = document.activeElement;
+  slides       = list;
+  slideIndex   = 0;
+  slideIsVideo = isVideo;
+
+  const titulo = titleEl.innerText.trim();
+  renderSlide(titulo);
+  lightbox.classList.toggle('is-gallery', slides.length > 1);
+
+  const en = document.documentElement.getAttribute('data-lang') === 'en';
+  lightboxCap.textContent = titulo + ' · ';
+  const a = document.createElement('a');
+  a.href = igHref; a.target = '_blank'; a.rel = 'noopener noreferrer';
+  a.textContent = en ? 'View on Instagram' : 'Ver en Instagram';
+  lightboxCap.appendChild(a);
+
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  lightboxX.focus();
+}
+
+function closeLightbox(){
+  const v = lightboxBox.querySelector('video');
+  if (v) v.pause();
+  lightboxBox.innerHTML = '';
+  lightbox.classList.remove('open', 'is-gallery');
+  document.body.style.overflow = '';
+  if (lastFocused) lastFocused.focus();
+}
+
+lightboxX.addEventListener('click', closeLightbox);
+lightboxPrev.addEventListener('click', () => moveSlide(-1));
+lightboxNext.addEventListener('click', () => moveSlide(1));
+lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', (e) => {
+  if (!lightbox.classList.contains('open')) return;
+  if (e.key === 'Escape')     closeLightbox();
+  if (e.key === 'ArrowLeft')  moveSlide(-1);
+  if (e.key === 'ArrowRight') moveSlide(1);
+});
+
+// Busca las láminas de un carrusel: a partir de 01.jpg prueba 02, 03…
+// y se detiene en la primera que no exista. Así basta con soltar los
+// archivos numerados en la carpeta, sin tocar el HTML.
+function buscarLaminas(primera, tope = 40){
+  return new Promise(resolve => {
+    const m = primera.match(/^(.*?)(\d+)(\.[a-z0-9]+)$/i);
+    if (!m) { resolve([primera]); return; }
+    const [, base, num, ext] = m;
+    const relleno = num.length;
+    const encontradas = [];
+    let n = parseInt(num, 10);
+    (function probar(){
+      if (n > tope) { resolve(encontradas); return; }
+      const ruta = base + String(n).padStart(relleno, '0') + ext;
+      const img = new Image();
+      img.onload  = () => { encontradas.push(ruta); n++; probar(); };
+      img.onerror = () => resolve(encontradas);
+      img.src = ruta;
+    })();
+  });
+}
+
+// Carga diferida: un archivo solo se descarga cuando su tarjeta se acerca a la
+// pantalla. Sin esto, entrar a la página desde el celular pediría los 10 videos
+// de una vez aunque el visitante nunca baje hasta ellos.
+const cargaDiferida = ('IntersectionObserver' in window)
+  ? new IntersectionObserver((entradas, obs) => {
+      entradas.forEach(e => {
+        if (!e.isIntersecting) return;
+        if (typeof e.target._activar === 'function') e.target._activar();
+        obs.unobserve(e.target);
+      });
+    }, { rootMargin: '600px 0px' })
+  : null;
+
+document.querySelectorAll('#projects .project[data-media]').forEach((card, i) => {
+  const src = (card.dataset.media || '').trim();
+  if (!src) return;
+
+  const thumb   = card.querySelector('.project-thumb');
+  const titleEl = card.querySelector('h3');
+  const igHref  = card.querySelector('.project-link').href;
+  const isVideo = ES_VIDEO.test(src);
+
+  let media;
+  if (isVideo) {
+    media = document.createElement('video');
+    media.muted = true; media.loop = true; media.playsInline = true;
+    media.setAttribute('playsinline', '');
+    media.preload = 'metadata';
+    media.addEventListener('loadeddata', () => {
+      thumb.classList.add('has-media', 'is-video');
+      try { media.currentTime = 0.1; } catch(e){}   // fuerza un fotograma de portada
+    });
+    if (!reduceMotion) {
+      card.addEventListener('mouseenter', () => {
+        if (thumb.classList.contains('has-media')) media.play().catch(() => {});
+      });
+      card.addEventListener('mouseleave', () => media.pause());
+    }
+  } else {
+    media = document.createElement('img');
+    media.alt = '';
+    media.addEventListener('load', () => thumb.classList.add('has-media'));
+  }
+  media.className = 'media';
+  thumb.insertBefore(media, thumb.firstChild);
+
+  // Si la tarjeta lleva data-carrusel, busca todas las láminas numeradas
+  let laminas = [src];
+  let laminasListas = null;   // promesa: la búsqueda puede seguir corriendo al tocar
+  card._activar = function(){
+    if (media.getAttribute('src')) return;
+    media.src = src;
+    if (isVideo || !card.hasAttribute('data-carrusel')) return;
+    laminasListas = buscarLaminas(src).then(encontradas => {
+      if (encontradas.length) laminas = encontradas;
+      if (encontradas.length > 1) {
+        thumb.classList.add('is-gallery');
+        const n = document.createElement('span');
+        n.className = 'slide-count';
+        n.textContent = encontradas.length;
+        thumb.appendChild(n);
+        // el ícono pasa de "play" a "láminas"
+        const badge = thumb.querySelector('.play-badge');
+        if (badge) badge.innerHTML =
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">' +
+          '<rect x="8" y="3" width="13" height="13" rx="2"/><path d="M16 19v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h1"/></svg>';
+      }
+    });
+  };
+  if (cargaDiferida) cargaDiferida.observe(card); else card._activar();
+
+  // Botón invisible que cubre la miniatura y abre el reproductor
+  if (!titleEl.id) titleEl.id = 'pieza-' + (i + 1);
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'thumb-btn';
+  btn.setAttribute('aria-labelledby', titleEl.id);
+  btn.addEventListener('click', async () => {
+    card._activar();                          // por si aún no se había activado
+    if (laminasListas) await laminasListas;   // espera a tener todas las láminas
+    openLightbox(laminas, isVideo, titleEl, igHref);
+  });
+  thumb.appendChild(btn);
+
+  const play = document.createElement('span');
+  play.className = 'play-badge';
+  play.setAttribute('aria-hidden', 'true');
+  play.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+  thumb.appendChild(play);
+});
+
+// ---------- Aparición progresiva ----------
+const reveals = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+  reveals.forEach(el => io.observe(el));
+} else {
+  reveals.forEach(el => el.classList.add('visible'));
+}
+</script>
+
+</body>
+</html>
