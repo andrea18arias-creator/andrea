@@ -12,12 +12,14 @@
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://paula-arias-portafolio.vercel.app/">
 <meta property="og:site_name" content="Paula Arias">
-<meta name="twitter:card" content="summary_large_image">
-<!-- 👉 FALTA: cuando subas tu foto (foto.jpg) a la carpeta del proyecto,
-     descomenta esta línea. Es la imagen que se ve al compartir el enlace.
-     Tamaño ideal: 1200 x 630 píxeles.
-<meta property="og:image" content="https://paula-arias-portafolio.vercel.app/foto.jpg">
--->
+<!-- Imagen que se ve al compartir el enlace. Es la misma foto del inicio,
+     que es vertical, por eso la tarjeta va en formato "summary" (cuadrada)
+     y no en banner apaisado: así la foto se ve completa y no recortada. -->
+<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://paula-arias-portafolio.vercel.app/imagenes/foto-paula.jpg">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="Paula Arias">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23D2694A'/><text x='50' y='73' font-family='Georgia,serif' font-size='64' fill='%23FBF6F0' text-anchor='middle'>P</text></svg>">
 
@@ -139,9 +141,48 @@ header.scrolled{ border-bottom-color:var(--line); }
 .nav-links a::after{ content:""; position:absolute; left:0; bottom:0; height:2px; width:0; background:var(--c); transition:width .25s ease; border-radius:2px; }
 .nav-links li:nth-child(1) a{ --c:var(--c1); } .nav-links li:nth-child(2) a{ --c:var(--c3); }
 .nav-links li:nth-child(3) a{ --c:var(--c4); } .nav-links li:nth-child(4) a{ --c:var(--c5); }
-.nav-links li:nth-child(5) a{ --c:var(--c6); }
+.nav-links li:nth-child(5) a{ --c:var(--c6); } .nav-links li:nth-child(6) a{ --c:var(--c2); }
 .nav-links a:hover{ color:var(--espresso); }
 .nav-links a:hover::after{ width:100%; }
+
+/* --- Submenú de Portafolio (Piezas y videos · UX/UI · Ads) ---
+   El disparador es un <button>, no un enlace: no lleva a ninguna parte
+   por sí mismo, solo abre la lista. Se abre al pasar el mouse en
+   escritorio y con clic o teclado en cualquier pantalla. */
+.has-sub{ position:relative; --c:var(--c4); }
+.nav-sub-toggle{
+  font-family:var(--text); font-size:.86rem; color:var(--ink-soft);
+  background:none; border:0; padding:.25rem 0; cursor:pointer;
+  display:inline-flex; align-items:center; gap:.4rem; position:relative;
+  transition:color .2s ease;
+}
+.nav-sub-toggle::after{
+  content:""; position:absolute; left:0; bottom:0; height:2px; width:0;
+  background:var(--c); transition:width .25s ease; border-radius:2px;
+}
+.nav-sub-toggle:hover{ color:var(--espresso); }
+.nav-sub-toggle:hover::after,
+.has-sub[data-open="true"] .nav-sub-toggle::after{ width:100%; }
+.nav-sub-toggle .chev{ transition:transform .25s ease; }
+.has-sub[data-open="true"] .nav-sub-toggle .chev{ transform:rotate(180deg); }
+
+/* El puente invisible cubre el hueco entre el botón y el panel: sin él,
+   al bajar el mouse hacia las opciones se pierde el :hover y el menú se
+   cierra justo antes de poder hacer clic. */
+.nav-sub::before{
+  content:""; position:absolute; left:0; right:0; top:-1.1rem; height:1.1rem;
+}
+.nav-sub{
+  position:absolute; top:calc(100% + 1rem); left:-.9rem; z-index:60;
+  min-width:210px; margin:0; padding:.45rem; list-style:none; display:none;
+  background:var(--cream); border:1px solid var(--line); border-radius:12px;
+  box-shadow:0 26px 50px -32px rgba(34,25,19,.85);
+}
+.has-sub[data-open="true"] .nav-sub{ display:block; }
+@media (hover:hover){ .has-sub:hover .nav-sub{ display:block; } }
+.nav-sub a{ display:block; padding:.6rem .8rem; border-radius:8px; }
+.nav-sub a::after{ display:none; }
+.nav-sub a:hover{ background:var(--sand); color:var(--espresso); }
 
 .lang{ display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:var(--cream); }
 .lang button{
@@ -220,6 +261,9 @@ header.scrolled{ border-bottom-color:var(--line); }
 
 /* ---------- Secciones ---------- */
 section{ padding-block:var(--section-y); }
+/* La cabecera queda fija arriba: sin este margen, al saltar a un ancla
+   el título de la sección se esconde detrás de ella. */
+section[id], #uxui{ scroll-margin-top:88px; }
 .section-sand{ background:var(--sand); }
 .section-blush{ background:linear-gradient(180deg, var(--blush), var(--cream)); }
 .section-dark{ background:var(--espresso); color:var(--cream); }
@@ -229,8 +273,18 @@ section{ padding-block:var(--section-y); }
 
 .two-col{ display:grid; grid-template-columns:.85fr 1.15fr; gap:clamp(2rem,6vw,4.5rem); align-items:start; }
 
-/* Consejos de jefes: cada uno de un color */
-.quotes{ list-style:none; margin:2.4rem 0 0; padding:0; display:grid; gap:.7rem; }
+/* Sobre mí: la columna de texto se limita a una medida cómoda de lectura
+   (unos 60 caracteres). Sin el tope, la línea se estira tanto que el ojo
+   se pierde al saltar de renglón. */
+.about-text{ max-width:60ch; }
+.about-quotes{ margin-top:clamp(2.6rem, 5vw, 3.8rem); }
+
+/* Consejos de jefes: cada uno de un color. Van de a tres por fila, a todo
+   el ancho de la sección, no apilados en una columna. */
+.quotes{
+  list-style:none; margin:1.6rem 0 0; padding:0;
+  display:grid; grid-template-columns:repeat(3,1fr); gap:.8rem;
+}
 .quotes li{
   padding:1.1rem 1.4rem; border-radius:10px;
   background:rgba(251,246,240,.05); border-left:4px solid var(--c);
@@ -270,9 +324,12 @@ section{ padding-block:var(--section-y); }
 .filter:hover{ border-color:var(--c); color:var(--c); }
 .filter[aria-pressed="true"]{ background:var(--c); border-color:var(--c); color:#fff; }
 
+/* Sin align-items:start, todas las tarjetas de una misma fila crecen
+   hasta el alto de la más alta. Así no quedan de tamaños distintos
+   aunque unas descripciones sean más largas que otras. */
 .projects{
   display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr));
-  gap:1.4rem; align-items:start; list-style:none; margin:0; padding:0;
+  gap:1.4rem; list-style:none; margin:0; padding:0;
 }
 .project{
   position:relative; border:1px solid var(--line); border-radius:12px; background:var(--cream);
@@ -294,6 +351,39 @@ section{ padding-block:var(--section-y); }
 .project[data-media$=".mp4"] .project-thumb,
 .project[data-media$=".webm"] .project-thumb,
 .project[data-media$=".mov"] .project-thumb{ aspect-ratio:9/16; }
+/* Para imágenes verticales (historias, carruseles 1080x1920) que también
+   deben verse en 9:16: basta con poner data-formato="9x16" en el <li>. */
+.project[data-formato="9x16"] .project-thumb{ aspect-ratio:9/16; }
+
+/* Los posts (1:1, 4:5) y las láminas horizontales (16:9) son mucho más
+   bajos que los reels verticales: si quedan intercalados, las filas se ven
+   disparejas. Con data-formato="post" la pieza se va al final de la grilla
+   (order) y su miniatura pasa a un recuadro más bajo, con la pieza completa
+   a la vista (contain) para no recortarle los textos. */
+/* align-self:start rompe el estirado de la fila solo para estas piezas:
+   como su miniatura es mucho más baja, al estirarse quedaba media tarjeta
+   vacía. Así miden lo que mide su contenido y se alinean por arriba con
+   los reels de al lado. */
+.project[data-formato="post"]{ order:2; align-self:start; }
+.project[data-formato="post"] .project-thumb{ aspect-ratio:4/5; }
+/* La lámina llena la miniatura completa. En una caja 4:5 el recorte cae
+   en los costados (un 10% por lado), donde estas piezas no llevan texto:
+   un post 4:5 encaja exacto y uno cuadrado pierde solo margen. */
+.project[data-formato="post"] .project-thumb img{ object-fit:cover; }
+/* Sin espacio sobrante que repartir, el enlace ya no necesita empujarse
+   al fondo: se queda pegado al texto. */
+.project[data-formato="post"] .project-body > .project-link,
+.project[data-formato="post"] .project-body > .project-note{ margin-top:1.2rem; }
+
+/* Láminas horizontales (presentaciones 16:9). Van al final como los posts,
+   pero la tarjeta ocupa dos columnas: en un ancho de tarjeta normal la
+   lámina queda diminuta y no se alcanza a leer nada. */
+.project[data-formato="lamina"]{ order:2; align-self:start; }
+.project[data-formato="lamina"] .project-thumb{ aspect-ratio:16/9; }
+.project[data-formato="lamina"] .project-thumb img{ object-fit:cover; }
+@media (min-width: 820px){
+  .project[data-formato="lamina"]{ grid-column:span 2; }
+}
 .project-thumb img{ width:100%; height:100%; object-fit:cover; }
 .project-thumb .glyph{ color:var(--c); opacity:.55; }
 .media-badge{
@@ -302,6 +392,14 @@ section{ padding-block:var(--section-y); }
   background:var(--espresso); color:var(--cream); padding:.22rem .6rem; border-radius:999px;
 }
 .project-body{ padding:1.4rem 1.4rem 1.6rem; display:flex; flex-direction:column; flex:1; }
+/* El enlace (o la nota) se pega al fondo de la tarjeta: quedan todos
+   a la misma altura aunque el texto de arriba mida distinto.
+   Se nombran los elementos en vez de usar :last-child porque hay piezas
+   que terminan en la descripción: ahí el texto debe seguir pegado al
+   título, no irse al fondo de la tarjeta. */
+.project-body > .project-link,
+.project-body > .project-note,
+.project-body > .ux-links{ margin-top:auto; }
 .project-cat{ font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; font-weight:500; color:var(--c); margin-bottom:.6rem; }
 .project h3{ font-size:1.12rem; margin-bottom:.5rem; }
 .project p{ font-size:.88rem; color:var(--ink-soft); }
@@ -312,6 +410,18 @@ section{ padding-block:var(--section-y); }
   transition:gap .2s ease, border-color .2s ease;
 }
 .project-link:hover{ gap:.75rem; border-color:var(--c); }
+
+/* Nota al pie de una pieza: sustituye al enlace cuando la publicación
+   ya no está disponible. Va en cuerpo pequeño y color apagado, para
+   que informe sin competir con el trabajo. */
+/* Va con .project delante porque si no, ".project p" (0,1,1) le gana por
+   especificidad a ".project-note" (0,1,0) y la nota se queda del mismo
+   tamaño que la descripción. */
+.project p.project-note{
+  margin-top:1.1rem; padding-left:.7rem;
+  border-left:2px solid var(--line);
+  font-size:.58rem; line-height:1.45; letter-spacing:.005em; color:var(--muted);
+}
 
 /* --- Video o imagen dentro de la tarjeta ---
    Mientras el archivo no exista, se ve el ícono de color.
@@ -366,6 +476,13 @@ section{ padding-block:var(--section-y); }
 }
 .lightbox.open{ display:grid; }
 .lightbox-inner{ position:relative; width:100%; max-width:min(92vw,440px); }
+/* Los 440 px están pensados para el vertical 9:16. Cuando la pieza es
+   horizontal (una lámina de presentación, por ejemplo) ese ancho la deja
+   diminuta, así que la ventana se ensancha y las flechas se meten dentro
+   de la imagen, que es donde hay espacio. */
+.lightbox.is-landscape .lightbox-inner{ max-width:min(94vw,1180px); }
+.lightbox.is-landscape .lightbox-prev{ left:.85rem; }
+.lightbox.is-landscape .lightbox-next{ right:.85rem; }
 /* La pieza se dimensiona por su alto, así el vertical 9:16 se ve completo
    y sin barras negras a los lados. */
 .lightbox video, .lightbox img{
@@ -447,6 +564,113 @@ section{ padding-block:var(--section-y); }
 .certs{ list-style:none; padding:0; margin:1rem 0 0; display:flex; flex-wrap:wrap; gap:.45rem; }
 .certs li{ font-size:.78rem; padding:.32rem .8rem; border:1px solid rgba(251,246,240,.28); border-radius:999px; color:rgba(251,246,240,.88); }
 
+/* ---------- UX / UI (bloque dentro del portafolio) ---------- */
+.ux-block{ margin-top:clamp(4rem, 9vw, 6.5rem); }
+.ux-title{ font-size:clamp(1.4rem, 3vw, 2rem); font-weight:400; }
+
+/* Los cuatro casos van en una sola fila: puestos de a dos, la sección
+   ocupaba el doble de alto y alargaba mucho la página. */
+.ux-list{
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:1.1rem; margin:2.6rem 0 0; padding:0; list-style:none;
+}
+.ux-card{
+  position:relative; display:flex; flex-direction:column; overflow:hidden;
+  border:1px solid var(--line); border-radius:12px; background:var(--cream);
+}
+.ux-card::before{ content:""; position:absolute; inset:0 0 auto 0; height:5px; background:var(--c); z-index:2; }
+
+/* La captura va apaisada, como se ve un sitio web. Las cuatro llevan la
+   misma proporción para que la fila quede pareja; la de la app se muestra
+   completa y centrada (contain), sin recortar el alto de la pantalla. */
+.ux-thumb{ aspect-ratio:16/10; border-bottom:1px solid var(--line); }
+.ux-card.is-app .ux-thumb .media{ object-fit:contain; padding:.9rem 0; }
+
+.ux-card .project-body{ padding:1.2rem 1.2rem 1.35rem; }
+.ux-card h3{ font-size:1.02rem; margin-bottom:.45rem; }
+.ux-card p{ font-size:.82rem; color:var(--ink-soft); }
+.ux-card .project-cat{ font-size:.63rem; }
+
+/* Los tres enlaces, uno debajo de otro y alineados a la izquierda */
+.ux-links{ display:flex; flex-direction:column; align-items:flex-start; gap:.45rem; margin-top:1.1rem; }
+.ux-links .project-link{ margin-top:0; font-size:.79rem; }
+
+/* ---------- Aviso de sección en construcción ----------
+   Ocupa el lugar de la rejilla de tarjetas mientras los casos de UX/UI no
+   estén listos. El borde punteado dice "esto todavía no está" sin que la
+   página parezca rota. Para publicar los casos: borra el bloque .soon del
+   HTML y recupera la <ul class="ux-list"> del historial de git. */
+.soon{
+  margin-top:2.6rem; text-align:center;
+  padding:clamp(2.6rem, 6vw, 3.8rem) clamp(1.5rem, 5vw, 3rem);
+  border:1px dashed var(--line); border-radius:14px;
+  background:var(--c-s);
+}
+.soon-icon{
+  width:46px; height:46px; margin:0 auto 1.4rem;
+  display:grid; place-items:center; border-radius:50%;
+  background:var(--cream); color:var(--c); border:1px solid var(--line);
+}
+.soon-tag{
+  font-family:var(--text); font-size:.68rem; font-weight:600;
+  letter-spacing:.18em; text-transform:uppercase; color:var(--c);
+  margin-bottom:.9rem;
+}
+.soon h4{
+  font-family:var(--display); font-weight:400;
+  font-size:clamp(1.2rem, 2.8vw, 1.6rem); margin-bottom:.85rem;
+}
+.soon p{ font-size:.92rem; color:var(--ink-soft); max-width:48ch; margin-inline:auto; }
+
+/* ---------- Resultados de pauta ---------- */
+.campaigns{
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1.4rem; margin-top:3rem; list-style:none; padding:0;
+}
+.campaign{
+  position:relative; display:flex; flex-direction:column; overflow:hidden;
+  border:1px solid var(--line); border-radius:12px;
+  padding:1.9rem 1.6rem 1.7rem;
+}
+/* Franja de color arriba, igual que en las tarjetas del portafolio */
+.campaign::before{ content:""; position:absolute; inset:0 0 auto 0; height:5px; background:var(--c); }
+.campaign h3{ font-size:1.16rem; margin-bottom:.55rem; }
+.campaign-copy{ font-size:.88rem; color:var(--ink-soft); }
+
+/* Los tres datos principales de la campaña. Van pegados al fondo de la
+   tarjeta (margin-top:auto) para que las tres queden alineadas aunque las
+   descripciones midan distinto. */
+/* Un dato por renglón, con la etiqueta a la izquierda y la cifra a la
+   derecha. En tres columnas las cifras se partían ("USD / 499,66") y las
+   etiquetas largas no cabían; así cada dato se lee de un vistazo. */
+.campaign-stats{
+  display:grid; gap:.4rem;
+  list-style:none; margin:auto 0 0; padding:1.6rem 0 0;
+}
+.campaign-stats li{
+  display:flex; align-items:baseline; justify-content:space-between; gap:.9rem;
+  padding:.62rem .9rem; border-radius:9px; background:var(--c-s);
+}
+.campaign-stats small{
+  order:-1; font-size:.62rem; letter-spacing:.1em; line-height:1.3;
+  text-transform:uppercase; font-weight:600; color:var(--ink-soft);
+}
+.campaign-stats b{
+  font-family:var(--display); font-size:1.02rem; white-space:nowrap;
+  font-weight:600; color:var(--c); line-height:1.2;
+}
+/* Periodo en el que corrió la campaña */
+.campaign-period{
+  margin-top:1.1rem; font-size:.67rem; letter-spacing:.14em;
+  text-transform:uppercase; font-weight:600; color:var(--muted);
+}
+.campaign-link{ margin-top:1rem; }
+/* Enlace apagado: el PDF todavía no existe, o falta pegar la URL */
+.project-link.is-pending{
+  color:var(--muted); border-bottom-color:var(--line);
+  opacity:.55; pointer-events:none; cursor:default;
+}
+
 /* ---------- Contacto ---------- */
 .contact{ text-align:center; }
 .contact .lead{ margin-inline:auto; }
@@ -478,12 +702,30 @@ footer{ background:var(--espresso); color:rgba(251,246,240,.7); padding-block:2.
 }
 
 /* ---------- Responsive ---------- */
+
+/* Las rejillas fijas (4 casos UX, 3 campañas, 3 consejos por fila) se van
+   partiendo antes de que las tarjetas queden ilegibles de tan angostas. */
+@media (max-width: 1080px){
+  .ux-list{ grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width: 1000px){
+  .campaigns{ grid-template-columns:repeat(2,1fr); }
+}
 @media (max-width: 900px){
   .hero-grid{ grid-template-columns:1fr; }
   .portrait-wrap{ max-width:290px; }
   .portrait{ aspect-ratio:4/5; }
   .two-col{ grid-template-columns:1fr; }
   .facts{ grid-template-columns:1fr; }
+  .about-text{ max-width:none; }
+  .quotes{ grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width: 640px){
+  .ux-list, .campaigns, .quotes{ grid-template-columns:1fr; }
+  .ux-card .project-body{ padding:1.4rem 1.4rem 1.5rem; }
+  .ux-card h3{ font-size:1.1rem; }
+  .ux-card p{ font-size:.88rem; }
+  .ux-links .project-link{ font-size:.85rem; }
 }
 @media (max-width: 780px){
   .nav-toggle{ display:block; }
@@ -495,6 +737,21 @@ footer{ background:var(--espresso); color:rgba(251,246,240,.7); padding-block:2.
   .nav-links.open{ display:flex; }
   .nav-links a{ padding:.9rem 0; font-size:1rem; border-bottom:1px solid var(--line); }
   .nav-links li:last-child a{ border-bottom:0; }
+
+  /* En el menú desplegable del celular el submenú no puede flotar:
+     se abre en línea, indentado bajo "Portafolio". */
+  .nav-sub-toggle{
+    width:100%; justify-content:space-between; font-size:1rem;
+    padding:.9rem 0; border-bottom:1px solid var(--line);
+  }
+  .nav-sub{
+    position:static; min-width:0; padding:0 0 .4rem 1.1rem;
+    background:transparent; border:0; box-shadow:none;
+  }
+  .nav-sub a{ padding:.8rem 0; border-radius:0; }
+  .nav-sub a:hover{ background:transparent; }
+  .has-sub:hover .nav-sub{ display:none; }
+  .has-sub[data-open="true"] .nav-sub{ display:block; }
   .quotes li{ font-size:1rem; }
   .ticker li{ font-size:1.05rem; }
 
@@ -516,9 +773,639 @@ footer{ background:var(--espresso); color:rgba(251,246,240,.7); padding-block:2.
 }
 
 :focus-visible{ outline:3px solid var(--c2); outline-offset:3px; border-radius:4px; }
+
+/* ============================================================
+   10. CAPA CINEMÁTICA
+   Luz ambiental, profundidad, vidrio y movimiento.
+   Esta sección SOLO añade atmósfera sobre el diseño de arriba:
+   no cambia textos, estructura, tipografía ni la paleta.
+   Todo lo decorativo lleva pointer-events:none y se apaga
+   entero con prefers-reduced-motion (ver el final del bloque).
+   ============================================================ */
+:root{
+  /* Curva de movimiento única para toda la página */
+  --ease-soft: cubic-bezier(.22, 1, .36, 1);
+  /* Los mismos acentos en RGB, para poder darles transparencia */
+  --c1-rgb:196,115,106; --c2-rgb:210,105,74; --c3-rgb:211,160,58;
+  --c4-rgb:111,140,92;  --c5-rgb:46,110,110; --c6-rgb:138,79,99;
+  --c-rgb: var(--c1-rgb);
+}
+.accent-1{ --c-rgb:var(--c1-rgb); } .accent-2{ --c-rgb:var(--c2-rgb); }
+.accent-3{ --c-rgb:var(--c3-rgb); } .accent-4{ --c-rgb:var(--c4-rgb); }
+.accent-5{ --c-rgb:var(--c5-rgb); } .accent-6{ --c-rgb:var(--c6-rgb); }
+
+/* ---------- Orden de capas ----------
+   La luz ambiental vive detrás de todo el contenido. */
+main, footer{ position:relative; z-index:1; }
+section{ position:relative; }
+.wrap{ position:relative; z-index:1; }
+
+/* ---------- Luz ambiental de la página ----------
+   Cuatro focos de color muy difuminados, fijos respecto a la
+   ventana, que se mueven muy despacio. Se ven a través de las
+   secciones claras y dan la sensación de luz sobre el papel. */
+.ambient{
+  position:fixed; inset:0; z-index:0; overflow:hidden;
+  pointer-events:none; contain:layout paint style;
+}
+.ambient i{
+  position:absolute; display:block; border-radius:50%;
+  will-change:transform; animation:deriva 34s ease-in-out infinite alternate;
+}
+.ambient i:nth-child(1){
+  width:72vw; height:72vw; top:-26vw; left:-18vw;
+  background:radial-gradient(circle at 50% 50%, rgba(var(--c3-rgb),.26), rgba(var(--c3-rgb),0) 68%);
+}
+.ambient i:nth-child(2){
+  width:64vw; height:64vw; top:4vw; right:-24vw;
+  background:radial-gradient(circle at 50% 50%, rgba(var(--c1-rgb),.24), rgba(var(--c1-rgb),0) 68%);
+  animation-duration:44s; animation-direction:alternate-reverse;
+}
+.ambient i:nth-child(3){
+  width:68vw; height:68vw; bottom:-24vw; left:6vw;
+  background:radial-gradient(circle at 50% 50%, rgba(var(--c5-rgb),.20), rgba(var(--c5-rgb),0) 70%);
+  animation-duration:52s;
+}
+.ambient i:nth-child(4){
+  width:50vw; height:50vw; top:48vh; right:0;
+  background:radial-gradient(circle at 50% 50%, rgba(var(--c6-rgb),.17), rgba(var(--c6-rgb),0) 70%);
+  animation-duration:38s; animation-direction:alternate-reverse;
+}
+/* Grano apenas perceptible: quita el aspecto plano de los degradados */
+.ambient::after{
+  content:""; position:absolute; inset:0; opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='pa-grano'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23pa-grano)'/%3E%3C/svg%3E");
+  background-size:160px 160px;
+}
+@keyframes deriva{
+  from{ transform:translate3d(0,0,0) scale(1); }
+  to  { transform:translate3d(4vw,-3vw,0) scale(1.09); }
+}
+
+/* Secciones claras: un punto translúcidas para que la luz de
+   abajo se filtre en vez de quedar tapada por un color plano. */
+.section-sand { background:linear-gradient(180deg, rgba(246,234,219,.94), rgba(246,234,219,.68)); }
+.section-blush{ background:linear-gradient(180deg, rgba(250,231,226,.92) 0%, rgba(251,246,240,.55) 100%); }
+
+/* Secciones oscuras: en vez de un negro plano, dos luces de
+   color en las esquinas y un bloom que respira muy lento. */
+.section-dark{
+  overflow:hidden;
+  background:
+    radial-gradient(115% 85% at 12% -12%, rgba(var(--c6-rgb),.34), transparent 58%),
+    radial-gradient(95% 72% at 92% 110%, rgba(var(--c5-rgb),.30), transparent 60%),
+    var(--espresso);
+}
+.section-dark::after{
+  content:""; position:absolute; inset:-25% -12%; z-index:0; pointer-events:none;
+  background:radial-gradient(closest-side, rgba(var(--c3-rgb),.15), transparent 72%);
+  animation:bloom 28s ease-in-out infinite alternate;
+}
+@keyframes bloom{
+  from{ transform:translate3d(-8%,4%,0) scale(1); }
+  to  { transform:translate3d(10%,-6%,0) scale(1.18); }
+}
+
+/* ---------- Hero: los halos existentes, ahora con color y aire ---------- */
+.hero::before{
+  background:radial-gradient(circle at 35% 35%, rgba(var(--c1-rgb),.22), transparent 68%);
+  animation:respira 18s ease-in-out infinite alternate;
+}
+.hero::after{
+  background:radial-gradient(circle at 60% 40%, rgba(var(--c3-rgb),.24), transparent 66%);
+  animation:respira 23s ease-in-out infinite alternate-reverse;
+}
+@keyframes respira{
+  from{ transform:scale(1);    opacity:.8; }
+  to  { transform:scale(1.14); opacity:1;  }
+}
+
+/* ---------- Palabra con degradado en movimiento ----------
+   Solo en el titular principal, para marcar jerarquía.
+   Capa 1 = degradado recortado sobre las letras.
+   Capa 2 = el mismo trazo de color de siempre, por detrás.
+   Va dentro de @supports: si el navegador no sabe recortar el
+   fondo sobre el texto, la palabra se queda como estaba. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)){
+  .hl.shine{
+    background-image:
+      /* Arranca y cierra en el color propio de la palabra, así cada
+         una conserva su identidad mientras el brillo la recorre. */
+      linear-gradient(100deg, var(--c) 0%, var(--c2) 24%, var(--c6) 48%, var(--c3) 72%, var(--c) 100%),
+      linear-gradient(to top, var(--c-s) 0 .26em, transparent .26em);
+    /* El degradado se repite en mosaico (empieza y termina en el
+       mismo color), así al desplazarse nunca deja letras sin pintar. */
+    background-size:200% auto, 100% 100%;
+    background-repeat:repeat, no-repeat;
+    -webkit-background-clip:text, border-box;
+            background-clip:text, border-box;
+    -webkit-text-fill-color:transparent;
+    color:transparent;
+    animation:brillo 7s linear infinite;
+  }
+}
+@keyframes brillo{
+  from{ background-position:200% center, 0 0; }
+  to  { background-position:-200% center, 0 0; }
+}
+
+/* ---------- Entrada del hero ----------
+   Menú, titular, descripción, botones y foto, en cascada corta. */
+@keyframes entra{ from{ opacity:0; transform:translateY(22px); } to{ opacity:1; transform:none; } }
+@keyframes entraFoto{ from{ opacity:0; transform:translateY(38px) scale(.97); } to{ opacity:1; transform:none; } }
+@keyframes entraNav{ from{ opacity:0; transform:translateY(-14px); } to{ opacity:1; transform:none; } }
+
+header{ animation:entraNav .7s var(--ease-soft) both; }
+.hero-grid > div:first-child > *{ animation:entra .85s var(--ease-soft) both; }
+.hero-grid > div:first-child > :nth-child(1){ animation-delay:.12s; }
+.hero-grid > div:first-child > :nth-child(2){ animation-delay:.20s; }
+.hero-grid > div:first-child > :nth-child(3){ animation-delay:.29s; }
+.hero-grid > div:first-child > :nth-child(4){ animation-delay:.37s; }
+.hero-grid > div:first-child > :nth-child(5){ animation-delay:.46s; }
+/* ============================================================
+   RETRATO DEL HERO
+   Cuatro capas que entran una detrás de otra y después se
+   quedan vivas: aura de color girando, marco, la foto que
+   se descubre de abajo hacia arriba, y tres puntos en órbita.
+   Luego el conjunto flota y responde al puntero y al scroll.
+   ============================================================ */
+.portrait-wrap{
+  isolation:isolate;
+  /* --px/--py los mueve el puntero; --sy, el scroll (ver el JS) */
+  animation:entraFoto 1s var(--ease-soft) .5s both,
+            flota 8s ease-in-out 1.6s infinite;
+}
+@keyframes flota{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-9px); } }
+
+/* Aura: un anillo de los seis acentos, muy difuminado, girando
+   despacio por detrás del marco. Es lo que da el color. */
+.portrait-aura{
+  position:absolute; inset:-16% -16% 4%; z-index:-1; pointer-events:none;
+  border-radius:50% 50% 42% 42%;
+  background:conic-gradient(from 0deg,
+    var(--c1), var(--c3), var(--c4), var(--c5), var(--c6), var(--c2), var(--c1));
+  filter:blur(40px); opacity:0;
+  animation:auraEntra 1.6s var(--ease-soft) .45s forwards,
+            auraGira 30s linear infinite;
+}
+@keyframes auraEntra{ from{ opacity:0; transform:scale(.84); } to{ opacity:.55; transform:scale(1); } }
+@keyframes auraGira{ from{ rotate:0deg; } to{ rotate:360deg; } }
+
+/* El marco de arco: entra dibujándose de abajo hacia arriba */
+.portrait-wrap::before{
+  animation:marcoEntra 1.1s var(--ease-soft) .62s both;
+  transform:translate3d(calc(var(--px,0) * -7px), calc(var(--py,0) * -7px), 0);
+}
+@keyframes marcoEntra{
+  from{ opacity:0; clip-path:inset(100% 0 0 0); }
+  to  { opacity:1; clip-path:inset(0 0 0 0); }
+}
+
+/* La foto se descubre de abajo hacia arriba y se asienta */
+.portrait{
+  background-size:180% 180%;
+  animation:fondoLento 22s ease-in-out infinite alternate,
+            retratoRevela 1.15s var(--ease-soft) .72s both;
+  transform:translate3d(calc(var(--px,0) * 11px), calc(var(--py,0) * 11px + var(--sy,0px)), 0);
+}
+@keyframes fondoLento{ from{ background-position:0% 50%; } to{ background-position:100% 50%; } }
+@keyframes retratoRevela{
+  from{ clip-path:inset(100% 0 0 0); }
+  to  { clip-path:inset(0 0 0 0); }
+}
+/* La imagen arranca un punto acercada y se abre: gesto de cámara */
+.portrait img{ animation:retratoZoom 1.8s var(--ease-soft) .72s both; }
+@keyframes retratoZoom{ from{ transform:scale(1.14); } to{ transform:scale(1); } }
+
+/* Destello que cruza la foto: una vez al entrar... */
+.portrait::after{
+  content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+  background:linear-gradient(115deg, transparent 34%, rgba(255,255,255,.5) 50%, transparent 66%);
+  transform:translateX(-150%);
+  animation:destello 1.6s var(--ease-soft) 1.55s 1;
+}
+@keyframes destello{ from{ transform:translateX(-150%); } to{ transform:translateX(150%); } }
+/* ...y otra vez al pasar el mouse por encima */
+.portrait::before{
+  content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+  background:linear-gradient(115deg, transparent 36%, rgba(255,255,255,.42) 50%, transparent 64%);
+  transform:translateX(-150%); transition:transform 1s var(--ease-soft);
+}
+.portrait-wrap:hover .portrait::before{ transform:translateX(150%); }
+
+/* Tres puntos de color girando alrededor del retrato */
+.portrait-orbit{
+  position:absolute; inset:-9%; z-index:2; pointer-events:none;
+  opacity:0; animation:orbitaEntra .9s var(--ease-soft) 1.5s forwards, orbita 38s linear infinite;
+}
+.portrait-orbit i{ position:absolute; width:9px; height:9px; border-radius:50%; }
+.portrait-orbit i:nth-child(1){ top:7%;    left:2%;   background:var(--c5); box-shadow:0 0 0 7px rgba(var(--c5-rgb),.14); }
+.portrait-orbit i:nth-child(2){ top:54%;   right:1%;  background:var(--c3); box-shadow:0 0 0 6px rgba(var(--c3-rgb),.16); }
+.portrait-orbit i:nth-child(3){ bottom:9%; left:16%;  background:var(--c6); box-shadow:0 0 0 5px rgba(var(--c6-rgb),.16); }
+@keyframes orbitaEntra{ to{ opacity:1; } }
+@keyframes orbita{ from{ rotate:0deg; } to{ rotate:360deg; } }
+
+/* ---------- Cabecera de vidrio ---------- */
+header{
+  background:rgba(251,246,240,.72);
+  backdrop-filter:blur(18px) saturate(1.3);
+  -webkit-backdrop-filter:blur(18px) saturate(1.3);
+  transition:background .3s ease, box-shadow .4s var(--ease-soft);
+}
+header.scrolled{
+  border-bottom-color:transparent;
+  box-shadow:0 12px 34px -30px rgba(34,25,19,.9);
+}
+header::after{
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px;
+  pointer-events:none; opacity:0; transition:opacity .45s ease;
+  background:linear-gradient(90deg, transparent, var(--c1), var(--c3), var(--c5), var(--c6), transparent);
+}
+header.scrolled::after{ opacity:.75; }
+
+/* ---------- Aparición por secciones, con desfase por tarjeta ----------
+   :where() deja la especificidad en cero, así el :hover de cada
+   tarjeta sigue mandando sobre la animación de entrada. */
+.reveal{ transition:opacity .9s var(--ease-soft), transform .9s var(--ease-soft); transform:translateY(28px); }
+
+:where(.reveal) .fact,
+:where(.reveal) .skill,
+:where(.reveal) .project,
+:where(.reveal) .campaign,
+:where(.reveal) .ux-card,
+:where(.reveal) .job,
+:where(.reveal) .edu-card{ opacity:0; transform:translateY(18px); }
+
+:where(.reveal.visible) .fact,
+:where(.reveal.visible) .skill,
+:where(.reveal.visible) .project,
+:where(.reveal.visible) .campaign,
+:where(.reveal.visible) .ux-card,
+:where(.reveal.visible) .job,
+:where(.reveal.visible) .edu-card{ opacity:1; transform:none; }
+
+:where(.reveal) .fact:nth-child(2),
+:where(.reveal) .skill:nth-child(2),
+:where(.reveal) .job:nth-child(2),
+:where(.reveal) .edu-card:nth-child(2){ transition-delay:.08s; }
+:where(.reveal) .fact:nth-child(3),
+:where(.reveal) .skill:nth-child(3),
+:where(.reveal) .job:nth-child(3),
+:where(.reveal) .edu-card:nth-child(3){ transition-delay:.16s; }
+:where(.reveal) .skill:nth-child(4),
+:where(.reveal) .job:nth-child(4),
+:where(.reveal) .edu-card:nth-child(4){ transition-delay:.24s; }
+:where(.reveal) .skill:nth-child(5){ transition-delay:.32s; }
+:where(.reveal) .skill:nth-child(6){ transition-delay:.40s; }
+:where(.reveal) .project:nth-child(2){ transition-delay:.05s; }
+:where(.reveal) .project:nth-child(3){ transition-delay:.10s; }
+:where(.reveal) .project:nth-child(4){ transition-delay:.15s; }
+:where(.reveal) .project:nth-child(5){ transition-delay:.20s; }
+:where(.reveal) .project:nth-child(6){ transition-delay:.25s; }
+:where(.reveal) .project:nth-child(7){ transition-delay:.30s; }
+:where(.reveal) .project:nth-child(8){ transition-delay:.35s; }
+:where(.reveal) .project:nth-child(9){ transition-delay:.40s; }
+:where(.reveal) .project:nth-child(10){ transition-delay:.45s; }
+:where(.reveal) .campaign:nth-child(2),
+:where(.reveal) .ux-card:nth-child(2){ transition-delay:.08s; }
+:where(.reveal) .campaign:nth-child(3),
+:where(.reveal) .ux-card:nth-child(3){ transition-delay:.16s; }
+:where(.reveal) .campaign:nth-child(4),
+:where(.reveal) .ux-card:nth-child(4){ transition-delay:.24s; }
+
+/* ---------- Vidrio líquido: solo donde hay luz por detrás ---------- */
+.skill, .note, .campaign{
+  backdrop-filter:blur(10px) saturate(1.18);
+  -webkit-backdrop-filter:blur(10px) saturate(1.18);
+}
+.skill, .campaign{
+  background:linear-gradient(158deg, rgba(255,255,255,.78), rgba(255,255,255,.34));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 22px 46px -36px rgba(34,25,19,.55);
+}
+.skill{
+  transition:background .4s var(--ease-soft), transform .5s var(--ease-soft),
+             box-shadow .5s var(--ease-soft), border-color .35s ease;
+}
+/* Tarjetas de campaña: mismo gesto que las del portafolio */
+.campaign{
+  transition:opacity .7s var(--ease-soft), transform .55s var(--ease-soft),
+             box-shadow .55s var(--ease-soft), border-color .35s ease;
+}
+.campaign:hover{
+  transform:translateY(-6px);
+  border-color:var(--c);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 32px 62px -34px rgba(var(--c-rgb),.8);
+}
+
+/* Tarjetas UX: mismo relieve y reflejo que las del portafolio */
+.ux-card{
+  transition:opacity .7s var(--ease-soft), transform .55s var(--ease-soft),
+             box-shadow .55s var(--ease-soft), border-color .35s ease;
+}
+.ux-card::after{
+  content:""; position:absolute; inset:0; z-index:3; pointer-events:none;
+  background:linear-gradient(140deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,0) 42%);
+  opacity:0; transition:opacity .5s var(--ease-soft);
+}
+.ux-card:hover{
+  transform:translateY(-6px); border-color:var(--c);
+  box-shadow:0 32px 62px -34px rgba(var(--c-rgb),.8);
+}
+.ux-card:hover::after{ opacity:1; }
+.skill:hover{
+  background:linear-gradient(158deg, rgba(255,255,255,.9), var(--c-s));
+  transform:translateY(-6px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 30px 56px -34px rgba(var(--c-rgb),.7);
+}
+.note{
+  background:linear-gradient(160deg, rgba(255,255,255,.72), rgba(255,255,255,.38));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85), 0 20px 44px -36px rgba(34,25,19,.5);
+}
+
+/* Cifras del hero: degradado suave y halo del color de cada dato */
+.fact{
+  position:relative; overflow:hidden;
+  background:linear-gradient(155deg, var(--c-s) 0%, rgba(255,255,255,.6) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85), 0 18px 40px -36px rgba(var(--c-rgb),.9);
+  transition:opacity .7s var(--ease-soft), transform .5s var(--ease-soft), box-shadow .5s var(--ease-soft);
+}
+.fact:hover{
+  transform:translateY(-5px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 28px 50px -32px rgba(var(--c-rgb),.85);
+}
+
+/* Tarjetas de educación sobre fondo oscuro: vidrio con canto de luz */
+.edu-card{
+  position:relative; overflow:hidden;
+  background:linear-gradient(160deg, rgba(251,246,240,.09), rgba(251,246,240,.02));
+  backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 26px 52px -38px rgba(0,0,0,.85);
+  transition:opacity .7s var(--ease-soft), background .4s var(--ease-soft),
+             transform .5s var(--ease-soft), box-shadow .5s var(--ease-soft);
+}
+.edu-card::before{
+  content:""; position:absolute; inset:0; border-radius:inherit; padding:1px;
+  pointer-events:none;
+  background:linear-gradient(180deg,
+    rgba(255,255,255,.34) 0%, rgba(255,255,255,.10) 26%,
+    rgba(255,255,255,0) 55%, rgba(255,255,255,.08) 80%, rgba(255,255,255,.26) 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+          mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+}
+.edu-card:hover{
+  background:linear-gradient(160deg, rgba(251,246,240,.14), rgba(var(--c-rgb),.09));
+  transform:translateY(-6px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 34px 60px -34px rgba(var(--c-rgb),.75);
+}
+
+/* Consejos de jefes: el color del borde ahora también tiñe el fondo */
+.quotes li{
+  background:linear-gradient(100deg, rgba(var(--c-rgb),.16), rgba(251,246,240,.04));
+  transition:background .35s var(--ease-soft), transform .45s var(--ease-soft), box-shadow .45s var(--ease-soft);
+}
+.quotes li:hover{
+  background:linear-gradient(100deg, rgba(var(--c-rgb),.28), rgba(251,246,240,.08));
+  transform:translateX(6px);
+  box-shadow:0 20px 40px -34px rgba(var(--c-rgb),.9);
+}
+
+/* ---------- Tarjetas de portafolio: profundidad y reflejo ---------- */
+.project{
+  transition:opacity .7s var(--ease-soft), transform .55s var(--ease-soft),
+             box-shadow .55s var(--ease-soft), border-color .35s ease;
+}
+.project::after{
+  content:""; position:absolute; inset:0; z-index:3; pointer-events:none;
+  background:linear-gradient(140deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,0) 42%);
+  opacity:0; transition:opacity .5s var(--ease-soft);
+}
+.project:hover{
+  transform:translateY(-6px) scale(1.005);
+  box-shadow:0 32px 62px -34px rgba(var(--c-rgb),.8);
+}
+.project:hover::after{ opacity:1; }
+.project-link{ transition:gap .3s var(--ease-soft), border-color .3s ease, color .3s ease; }
+
+/* ---------- Botones: reflejo al pasar y respuesta al pulsar ---------- */
+.btn{
+  position:relative; overflow:hidden;
+  transition:transform .35s var(--ease-soft), background .35s var(--ease-soft),
+             color .3s ease, border-color .3s ease, box-shadow .45s var(--ease-soft);
+}
+.btn::after{
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:linear-gradient(115deg, transparent 32%, rgba(255,255,255,.32) 50%, transparent 64%);
+  transform:translateX(-130%); transition:transform .75s var(--ease-soft);
+}
+.btn:hover::after{ transform:translateX(130%); }
+.btn-primary:hover{ box-shadow:0 20px 38px -20px rgba(var(--c2-rgb),.95); }
+.btn-ghost:hover{ box-shadow:0 20px 38px -22px rgba(var(--c5-rgb),.9); }
+.btn:active{ transform:scale(.98); }
+
+.filter{ transition:background .3s var(--ease-soft), border-color .3s ease, color .3s ease, box-shadow .35s var(--ease-soft), transform .2s var(--ease-soft); }
+.filter[aria-pressed="true"]{ box-shadow:0 12px 24px -16px rgba(var(--c-rgb),.95); }
+.filter:active{ transform:scale(.97); }
+.lang button{ transition:background .3s var(--ease-soft), color .25s ease; }
+
+/* ---------- Ticker y línea de tiempo ---------- */
+.ticker{
+  background:linear-gradient(90deg, #1C130D 0%, #2C1E16 50%, #1C130D 100%);
+  position:relative;
+}
+.ticker::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(65% 150% at 50% 50%, rgba(var(--c3-rgb),.16), transparent 72%);
+}
+.ticker-track{ position:relative; z-index:1; }
+
+.timeline::before{
+  background:linear-gradient(180deg, var(--c1), var(--c2), var(--c3), var(--c4), var(--c5), var(--c6), var(--c1));
+  background-size:100% 200%;
+  animation:corre 22s linear infinite;
+}
+@keyframes corre{ from{ background-position:0 0; } to{ background-position:0 -200%; } }
+
+/* ---------- Contacto ---------- */
+.contact-handle{ transition:color .35s var(--ease-soft), border-color .35s ease, transform .35s var(--ease-soft); }
+.contact-handle:hover{ transform:translateY(-2px); }
+
+/* ---------- Móvil: menos carga visual, ningún desborde ---------- */
+@media (max-width: 780px){
+  .ambient i:nth-child(3), .ambient i:nth-child(4){ display:none; }
+  .ambient i{ animation-duration:60s; }
+  .skill, .note, .edu-card, .campaign{ backdrop-filter:none; -webkit-backdrop-filter:none; }
+  .section-dark::after{ inset:-15% -5%; }
+}
+
+/* ---------- Movimiento reducido ----------
+   Si el sistema lo pide, se apaga TODO lo decorativo animado
+   y la página se comporta como antes de este bloque. */
+@media (prefers-reduced-motion: reduce){
+  .ambient i, .section-dark::after, .hero::before, .hero::after,
+  .portrait, .portrait img, .portrait::after, .portrait-aura, .portrait-orbit,
+  .portrait-wrap::before, .timeline::before, .hl.shine,
+  header, .hero-grid > div:first-child > *, .hero .portrait-wrap{
+    animation:none !important;
+  }
+  /* Sin paralaje ni destellos: el retrato se queda quieto */
+  .portrait, .portrait-wrap::before{ transform:none !important; }
+  .portrait-aura{ opacity:.4; }
+  .portrait-orbit{ opacity:1; }
+  .portrait::before, .portrait::after{ display:none; }
+  .btn::after, .project::after{ display:none; }
+  .fact:hover, .skill:hover, .edu-card:hover, .project:hover,
+  .campaign:hover, .ux-card:hover, .contact-handle:hover{ transform:none; }
+  .ux-card::after{ display:none; }
+  .reveal{ transform:none; }
+}
+
+/* ============================================================
+   8. BOTÓN "VOLVER ARRIBA" + CURSOR PERSONALIZADO
+   Dos detalles de interacción. Los dos son decorativos:
+   el botón es un atajo (la página funciona igual sin él) y el
+   cursor solo se enciende en escritorio con mouse de verdad.
+   ============================================================ */
+
+/* ---------- Botón flotante: volver arriba ----------
+   Aparece al pasar de una pantalla de scroll, abajo a la derecha.
+   El anillo exterior es una barra de progreso: se va llenando
+   con el color de acento según lo que llevas leído de la página. */
+.to-top{
+  position:fixed; z-index:90;
+  right:clamp(1rem, 2.6vw, 2rem);
+  bottom:clamp(1rem, 2.6vw, 2rem);
+  width:3.25rem; height:3.25rem; padding:0;
+  border:0; border-radius:50%; background:transparent;
+  display:grid; place-items:center; cursor:pointer;
+  color:var(--cream);
+  opacity:0; visibility:hidden;
+  transform:translateY(16px) scale(.8);
+  transition:opacity .45s var(--ease-soft), transform .45s var(--ease-soft),
+             visibility 0s linear .45s;
+}
+.to-top.is-visible{
+  opacity:1; visibility:visible; transform:none;
+  transition:opacity .45s var(--ease-soft), transform .45s var(--ease-soft),
+             visibility 0s;
+}
+
+/* Anillo de progreso: un cono de color recortado en forma de aro */
+.to-top::before{
+  content:""; position:absolute; inset:0; border-radius:50%;
+  background:conic-gradient(var(--c2) calc(var(--progreso, 0) * 1turn), rgba(34,25,19,.16) 0);
+  -webkit-mask:radial-gradient(circle, transparent 0 calc(50% - 3px), #000 calc(50% - 3px));
+          mask:radial-gradient(circle, transparent 0 calc(50% - 3px), #000 calc(50% - 3px));
+  transition:opacity .3s ease;
+}
+/* Disco interior */
+.to-top::after{
+  content:""; position:absolute; inset:5px; border-radius:50%;
+  background:var(--espresso);
+  box-shadow:0 14px 30px -14px rgba(34,25,19,.85);
+  transition:background .35s var(--ease-soft), transform .35s var(--ease-soft);
+}
+.to-top svg{
+  position:relative; z-index:1;
+  transition:transform .35s var(--ease-soft);
+}
+.to-top:hover::after{ background:var(--c2); transform:scale(1.04); }
+.to-top:hover svg{ transform:translateY(-3px); }
+.to-top:active::after{ transform:scale(.94); }
+.to-top:focus-visible{ outline:3px solid var(--c5); outline-offset:4px; }
+
+/* Mientras el reproductor está abierto, el botón estorba: se esconde */
+body:has(.lightbox.open) .to-top{ opacity:0; pointer-events:none; }
+
+@media (max-width: 640px){
+  .to-top{ width:2.9rem; height:2.9rem; }
+}
+
+/* ---------- Cursor personalizado ----------
+   Un punto que va pegado al mouse, un aro que llega un poco
+   después y una cola de puntitos con los colores de la paleta.
+   Solo se activa donde hay un mouse de verdad (nunca en pantallas
+   táctiles): la clase cursor-activo la pone el script. Si el sistema
+   pide movimiento reducido se queda sin cola ni retraso. */
+@media (hover: hover) and (pointer: fine){
+  html.cursor-activo,
+  html.cursor-activo *{ cursor:none !important; }
+  /* Los campos de texto sí conservan su cursor: ahí ayuda a escribir */
+  html.cursor-activo input,
+  html.cursor-activo textarea,
+  html.cursor-activo select{ cursor:auto !important; }
+}
+
+.cursor{
+  position:fixed; top:0; left:0; z-index:9999;
+  pointer-events:none; opacity:0;
+  transition:opacity .3s ease;
+}
+.cursor.is-on{ opacity:1; }
+
+.cursor span{
+  position:absolute; top:0; left:0; border-radius:50%;
+  transform:translate3d(-50%, -50%, 0);
+  will-change:transform;
+}
+
+/* El punto: pequeño, sólido, siempre justo debajo del mouse */
+.cursor-dot{
+  width:10px; height:10px; background:var(--espresso);
+  box-shadow:0 2px 10px rgba(34,25,19,.35);
+  transition:width .3s var(--ease-soft), height .3s var(--ease-soft),
+             background .3s ease;
+}
+/* El aro: llega con retraso y se abre sobre lo que se puede pulsar */
+.cursor-ring{
+  width:46px; height:46px;
+  border:2px solid rgba(34,25,19,.55);
+  transition:width .35s var(--ease-soft), height .35s var(--ease-soft),
+             border-color .3s ease, background .3s ease;
+}
+/* La cola: puntitos que se van quedando atrás, cada uno de un acento */
+.cursor-trail{
+  width:var(--d, 9px); height:var(--d, 9px);
+  background:rgba(var(--c-rgb), var(--o, .5));
+}
+
+/* Sobre enlaces, botones y tarjetas: el aro se abre y el punto se apaga */
+.cursor.is-link .cursor-ring{
+  width:74px; height:74px;
+  border-color:rgba(var(--c2-rgb), .9);
+  background:rgba(var(--c2-rgb), .14);
+}
+.cursor.is-link .cursor-dot{ width:6px; height:6px; background:var(--c2); }
+/* Al pulsar, todo se encoge un poco */
+.cursor.is-press .cursor-ring{ width:34px; height:34px; }
+.cursor.is-press .cursor-dot{ width:15px; height:15px; }
+
+/* Sobre fondos oscuros el punto y el aro se aclaran para que se vean */
+.cursor.is-dark .cursor-dot{ background:var(--cream); }
+.cursor.is-dark .cursor-ring{ border-color:rgba(251,246,240,.7); }
+.cursor.is-dark .cursor-dot{ box-shadow:0 2px 10px rgba(0,0,0,.45); }
+
+/* Nada de esto en pantallas táctiles */
+@media (hover: none), (pointer: coarse){
+  .cursor{ display:none; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  /* Con movimiento reducido el cursor sigue ahí, pero sin cola,
+     sin retraso y sin transiciones: solo el punto y el aro. */
+  .cursor-trail{ display:none; }
+  .cursor span{ transition:none; }
+  .to-top{ transition:opacity .2s linear; }
+  .to-top:hover svg{ transform:none; }
+}
 </style>
 </head>
 <body>
+
+<!-- Luz ambiental: cuatro focos de color muy difuminados que viven
+     detrás de todo. Es decorativo puro, por eso va oculto para
+     lectores de pantalla y no recibe clics. -->
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
 <!-- ============================ HEADER ============================ -->
 <header id="site-header">
@@ -529,7 +1416,17 @@ footer{ background:var(--espresso); color:rgba(251,246,240,.7); padding-block:2.
       <ul class="nav-links" id="navLinks">
         <li><a href="#sobre-mi"><span class="t" lang="es">Sobre mí</span><span class="t" lang="en">About</span></a></li>
         <li><a href="#aptitudes"><span class="t" lang="es">Aptitudes</span><span class="t" lang="en">Expertise</span></a></li>
-        <li><a href="#portafolio"><span class="t" lang="es">Portafolio</span><span class="t" lang="en">Portfolio</span></a></li>
+        <li class="has-sub" data-open="false">
+          <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="subPortafolio">
+            <span class="t" lang="es">Portafolio</span><span class="t" lang="en">Portfolio</span>
+            <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="nav-sub" id="subPortafolio">
+            <li><a href="#portafolio"><span class="t" lang="es">Piezas y videos</span><span class="t" lang="en">Pieces &amp; videos</span></a></li>
+            <li><a href="#uxui">UX/UI</a></li>
+            <li><a href="#resultados">Ads</a></li>
+          </ul>
+        </li>
         <li><a href="#experiencia"><span class="t" lang="es">Experiencia</span><span class="t" lang="en">Experience</span></a></li>
         <li><a href="#contacto"><span class="t" lang="es">Contacto</span><span class="t" lang="en">Contact</span></a></li>
       </ul>
@@ -561,8 +1458,8 @@ footer{ background:var(--espresso); color:rgba(251,246,240,.7); padding-block:2.
         </p>
 
         <h1>
-          <span class="t" lang="es">Estrategia digital que <span class="hl">conecta</span> y <span class="hl hl-5">convierte</span>.</span>
-          <span class="t" lang="en">Digital strategy that <span class="hl">connects</span> and <span class="hl hl-5">converts</span>.</span>
+          <span class="t" lang="es">Estrategia digital que <span class="hl shine">conecta</span> y <span class="hl hl-5 shine">convierte</span></span>
+          <span class="t" lang="en">Digital strategy that <span class="hl shine">connects</span> and <span class="hl hl-5 shine">converts</span></span>
         </h1>
 
         <ul class="hero-roles">
@@ -573,8 +1470,8 @@ footer{ background:var(--espresso); color:rgba(251,246,240,.7); padding-block:2.
         </ul>
 
         <p class="lead">
-          <span class="t" lang="es">Soy Paula Arias. Lidero equipos de diseño, edición y comunicación, y la pauta multiplataforma de marcas en Meta, TikTok y Google Ads. Seis años convirtiendo ideas en contenido, y contenido en resultados.</span>
-          <span class="t" lang="en">I'm Paula Arias. I lead design, editing and communications teams, and multi-platform paid media on Meta, TikTok and Google Ads. Six years turning ideas into content, and content into results.</span>
+          <span class="t" lang="es">Soy Paula Arias. Lidero equipos de diseño, edición y comunicación, y la pauta multiplataforma de marcas en Meta y Google Ads. Seis años convirtiendo ideas en contenido, y contenido en resultados.</span>
+          <span class="t" lang="en">I'm Paula Arias. I lead design, editing and communications teams, and multi-platform paid media on Meta and Google Ads. Six years turning ideas into content, and content into results.</span>
         </p>
 
         <div class="hero-actions">
@@ -590,10 +1487,16 @@ footer{ background:var(--espresso); color:rgba(251,246,240,.7); padding-block:2.
         </div>
       </div>
 
-      <!-- 👉 EDITAR: reemplaza este div por  <img src="foto.jpg" alt="Paula Arias"> -->
+      <!-- La foto va DENTRO de .portrait. No borres .portrait ni
+           .portrait-wrap: de ahí cuelgan el aura, los puntos en órbita
+           y la animación de entrada.
+           El archivo es imagenes/foto-paula.jpg (900x1200, 122 KB),
+           recortado en 3:4 desde el original de 3840x3840. -->
       <div class="portrait-wrap">
+        <span class="portrait-aura" aria-hidden="true"></span>
+        <span class="portrait-orbit" aria-hidden="true"><i></i><i></i><i></i></span>
         <div class="portrait">
-          <span class="t" lang="es">Tu foto aquí</span><span class="t" lang="en">Your photo here</span>
+          <img src="imagenes/foto-paula.jpg" alt="Paula Arias" width="900" height="1200" fetchpriority="high" decoding="async">
         </div>
       </div>
     </div>
@@ -608,7 +1511,7 @@ footer{ background:var(--espresso); color:rgba(251,246,240,.7); padding-block:2.
         <span class="t" lang="es">equipos que lidero: diseño, edición y comunicación</span><span class="t" lang="en">teams I lead: design, editing and communications</span>
       </div>
       <div class="fact accent-3">
-        <strong>15</strong>
+        <strong>13</strong>
         <span class="t" lang="es">piezas en el portafolio, de guion a publicación</span><span class="t" lang="en">portfolio pieces, from script to publication</span>
       </div>
     </div>
@@ -621,19 +1524,27 @@ footer{ background:var(--espresso); color:rgba(251,246,240,.7); padding-block:2.
     <ul>
       <li class="accent-1">Paid Media Strategy</li>
       <li class="accent-3">Performance Marketing</li>
-      <li class="accent-4">Social Media</li>
-      <li class="accent-5">Storytelling</li>
+      <li class="accent-4">Community &amp; Social Media</li>
+      <li class="accent-5">Guion y locución</li>
+      <li class="accent-2">Edición audiovisual</li>
+      <li class="accent-6">Copywriting ES · EN</li>
+      <li class="accent-1">Diseño gráfico</li>
+      <li class="accent-4">UX/UI</li>
+      <li class="accent-5">Team Leadership</li>
       <li class="accent-6">Project Management</li>
-      <li class="accent-2">Crisis Management</li>
       <li class="accent-3">Meta · TikTok · Google Ads</li>
     </ul>
     <ul>
       <li class="accent-1">Paid Media Strategy</li>
       <li class="accent-3">Performance Marketing</li>
-      <li class="accent-4">Social Media</li>
-      <li class="accent-5">Storytelling</li>
+      <li class="accent-4">Community &amp; Social Media</li>
+      <li class="accent-5">Guion y locución</li>
+      <li class="accent-2">Edición audiovisual</li>
+      <li class="accent-6">Copywriting ES · EN</li>
+      <li class="accent-1">Diseño gráfico</li>
+      <li class="accent-4">UX/UI</li>
+      <li class="accent-5">Team Leadership</li>
       <li class="accent-6">Project Management</li>
-      <li class="accent-2">Crisis Management</li>
       <li class="accent-3">Meta · TikTok · Google Ads</li>
     </ul>
   </div>
@@ -641,7 +1552,8 @@ footer{ background:var(--espresso); color:rgba(251,246,240,.7); padding-block:2.
 
 <!-- ============================ SOBRE MI ============================ -->
 <section id="sobre-mi" class="section-dark accent-3">
-  <div class="wrap two-col reveal">
+  <div class="wrap reveal">
+   <div class="two-col">
     <div>
       <p class="eyebrow"><span class="t" lang="es">Sobre mí</span><span class="t" lang="en">About me</span></p>
       <h2>
@@ -650,7 +1562,7 @@ footer{ background:var(--espresso); color:rgba(251,246,240,.7); padding-block:2.
       </h2>
     </div>
 
-    <div>
+    <div class="about-text">
       <p class="lead">
         <span class="t" lang="es">Han pasado 6 años desde que me gradué en plena pandemia, una experiencia que fue un verdadero reto y una gran escuela de vida. Hoy lidero tres equipos: diseño, edición y comunicación.</span>
         <span class="t" lang="en">Six years have passed since I graduated in the middle of the pandemic, a real challenge and a great school of life. Today I lead three teams: design, editing and communications.</span>
@@ -664,7 +1576,14 @@ footer{ background:var(--espresso); color:rgba(251,246,240,.7); padding-block:2.
         <span class="t" lang="en">My career started with an internship, where I was the little chick surrounded by seasoned roosters. Now I feel like one of the flock: I'm past the stage where they could eat me alive, and today my mission is to lead and keep growing. I'm ready for what's next, arms open and always hungry for more.</span>
       </p>
 
-      <p class="eyebrow" style="margin-top:2.8rem">
+    </div>
+   </div>
+
+    <!-- Los consejos salen de la columna de texto y ocupan todo el ancho:
+         así las tarjetas quedan en fila y la sección deja de ser una
+         columna larguísima de citas apiladas. -->
+    <div class="about-quotes">
+      <p class="eyebrow">
         <span class="t" lang="es">Consejos legendarios de mis jefes</span><span class="t" lang="en">Legendary advice from my bosses</span>
       </p>
 
@@ -734,10 +1653,10 @@ footer{ background:var(--espresso); color:rgba(251,246,240,.7); padding-block:2.
 
       <article class="skill accent-6">
         <span class="num">06</span>
-        <h3><span class="t" lang="es">Comunicación y crisis</span><span class="t" lang="en">Comms &amp; crisis</span></h3>
+        <h3><span class="t" lang="es">Consultoría y Project Management</span><span class="t" lang="en">Consulting &amp; Project Management</span></h3>
         <p>
-          <span class="t" lang="es">Comunicación interna y externa, gestión de medios y manejo de crisis en redes para proteger la imagen de marca.</span>
-          <span class="t" lang="en">Internal and external communications, media relations and social media crisis management to protect brand image.</span>
+          <span class="t" lang="es">Consultoría de comunicaciones y manejo de proyectos: diagnóstico, plan de trabajo, coordinación de equipos y seguimiento de entregables hasta el cierre.</span>
+          <span class="t" lang="en">Communications consulting and project management: diagnosis, work plan, team coordination and deliverable tracking through to closing.</span>
         </p>
       </article>
     </div>
@@ -748,30 +1667,34 @@ footer{ background:var(--espresso); color:rgba(251,246,240,.7); padding-block:2.
      👉 Para agregar una pieza: copia un <li class="project accent-X"> completo.
         - accent-1 ... accent-6 = color de la tarjeta
         - data-cat  = una o varias categorías separadas por espacio.
-                      Valores: diseno · video · guion · copy · camara · crisis
+                      Valores: diseno · video · guion · copy · camara
         - data-media = archivo del video o la imagen, guardado en esta misma carpeta.
                        .mp4 → se reproduce en la tarjeta y al hacer clic se abre grande.
                        .jpg / .png → se muestra la imagen.
                        Si el archivo todavía no existe, la tarjeta muestra su ícono
                        de color y todo sigue funcionando igual.
+        - data-formato = proporción de la miniatura cuando no basta con la extensión.
+                       "9x16" → imagen vertical que se ve como un reel.
+                       "post" → post cuadrado o 4:5: miniatura más pequeña y la
+                                tarjeta se va al final de la grilla, para que las
+                                filas de reels queden parejas.
      ================================================================= -->
 <section id="portafolio" class="section-blush accent-6">
   <div class="wrap reveal">
     <p class="eyebrow"><span class="t" lang="es">Portafolio</span><span class="t" lang="en">Portfolio</span></p>
     <h2><span class="t" lang="es">Trabajos <span class="hl">representativos</span></span><span class="t" lang="en">Selected <span class="hl">work</span></span></h2>
     <p class="lead" style="margin-top:1.2rem">
-      <span class="t" lang="es">Quince piezas reales, organizadas por tipo de trabajo. Cada tarjeta abre la publicación original en Instagram.</span>
-      <span class="t" lang="en">Fifteen real pieces, organized by type of work. Each card opens the original Instagram post.</span>
+      <span class="t" lang="es">Trece piezas reales, organizadas por tipo de trabajo. La mayoría abre la publicación original en Instagram.</span>
+      <span class="t" lang="en">Thirteen real pieces, organized by type of work. Most of them open the original Instagram post.</span>
     </p>
 
     <div class="filters" role="group" aria-label="Filtros">
       <button class="filter accent-6" data-filter="all" aria-pressed="true"><span class="t" lang="es">Todos</span><span class="t" lang="en">All</span></button>
-      <button class="filter accent-1" data-filter="diseno" aria-pressed="false"><span class="t" lang="es">Diseño gráfico</span><span class="t" lang="en">Graphic design</span></button>
-      <button class="filter accent-2" data-filter="video" aria-pressed="false"><span class="t" lang="es">Edición audiovisual</span><span class="t" lang="en">Video editing</span></button>
-      <button class="filter accent-3" data-filter="guion" aria-pressed="false"><span class="t" lang="es">Guion y locución</span><span class="t" lang="en">Script &amp; voiceover</span></button>
-      <button class="filter accent-4" data-filter="copy" aria-pressed="false"><span class="t" lang="es">Redacción</span><span class="t" lang="en">Copywriting</span></button>
+      <button class="filter accent-1" data-filter="diseno" aria-pressed="false"><span class="t" lang="es">Diseño</span><span class="t" lang="en">Design</span></button>
+      <button class="filter accent-2" data-filter="edicion" aria-pressed="false"><span class="t" lang="es">Edición</span><span class="t" lang="en">Editing</span></button>
+      <button class="filter accent-3" data-filter="guion" aria-pressed="false"><span class="t" lang="es">Guion y concepto</span><span class="t" lang="en">Script &amp; concept</span></button>
+      <button class="filter accent-4" data-filter="copy" aria-pressed="false"><span class="t" lang="es">Copy y concepto</span><span class="t" lang="en">Copy &amp; concept</span></button>
       <button class="filter accent-5" data-filter="camara" aria-pressed="false"><span class="t" lang="es">En cámara</span><span class="t" lang="en">On camera</span></button>
-      <button class="filter accent-2" data-filter="crisis" aria-pressed="false"><span class="t" lang="es">Gestión de crisis</span><span class="t" lang="en">Crisis management</span></button>
     </div>
 
     <ul class="projects" id="projects">
@@ -783,7 +1706,7 @@ footer{ background:var(--espresso); color:rgba(251,246,240,.7); padding-block:2.
           <span class="media-badge">Reel</span>
         </div>
         <div class="project-body">
-          <p class="project-cat"><span class="t" lang="es">Presentación en cámara</span><span class="t" lang="en">On-camera hosting</span></p>
+          <p class="project-cat"><span class="t" lang="es">En cámara</span><span class="t" lang="en">On camera</span></p>
           <h3><span class="t" lang="es">Premio Iberoamericano de Artes Visuales</span><span class="t" lang="en">Ibero-American Visual Arts Award</span></h3>
           <p><span class="t" lang="es">Presentación frente a cámara para la convocatoria del premio, con guion y ritmo cuidados para sostener la atención.</span><span class="t" lang="en">On-camera hosting for the award's open call, with script and pacing built to hold attention.</span></p>
           <a class="project-link" href="https://www.instagram.com/reel/C2QRdrDvbII/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
@@ -791,198 +1714,190 @@ footer{ background:var(--espresso); color:rgba(251,246,240,.7); padding-block:2.
       </li>
 
       <!-- 02 -->
-      <li class="project accent-2" data-cat="video copy" data-media="videos/02-edicion-smeat-and-hueso.mp4">
+      <li class="project accent-2" data-cat="copy" data-media="videos/02-edicion-smeat-and-hueso.mp4">
         <div class="project-thumb">
           <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
           <span class="media-badge">Reel</span>
         </div>
         <div class="project-body">
-          <p class="project-cat"><span class="t" lang="es">Edición · Copy</span><span class="t" lang="en">Editing · Copy</span></p>
+          <p class="project-cat"><span class="t" lang="es">Copy · Concepto</span><span class="t" lang="en">Copy · Concept</span></p>
           <h3><span class="t" lang="es">Acompañamiento de edición · Smeat and Hueso</span><span class="t" lang="en">Editing direction · Smeat and Hueso</span></h3>
-          <p><span class="t" lang="es">Dirección del montaje y de los copies que acompañan la pieza, cuidando el tono y el ritmo de la marca.</span><span class="t" lang="en">Directing the edit and the copy around the piece, watching the brand's tone and pacing.</span></p>
+          <p><span class="t" lang="es">Copy, acompañamiento de edición, revisión de subtítulos, edición y línea gráfica. Dirección del equipo de edición.</span><span class="t" lang="en">Copy, editing support, subtitle review, editing and visual style. Leading the editing team.</span></p>
           <a class="project-link" href="https://www.instagram.com/reel/C-_EZDMJWIH/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
         </div>
       </li>
 
       <!-- 03 -->
-      <li class="project accent-2" data-cat="video copy" data-media="videos/03-guia-edicion-parrillada-colombiana.mp4">
+      <li class="project accent-2" data-cat="guion copy" data-media="videos/03-guia-edicion-parrillada-colombiana.mp4">
         <div class="project-thumb">
           <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
           <span class="media-badge">Reel</span>
         </div>
         <div class="project-body">
-          <p class="project-cat"><span class="t" lang="es">Edición · Copy</span><span class="t" lang="en">Editing · Copy</span></p>
+          <p class="project-cat"><span class="t" lang="es">Guion · Concepto · Copy</span><span class="t" lang="en">Script · Concept · Copy</span></p>
           <h3><span class="t" lang="es">Guía de edición · La Parrillada Colombiana</span><span class="t" lang="en">Editing direction · La Parrillada Colombiana</span></h3>
-          <p><span class="t" lang="es">Construcción de la pieza desde el concepto y guía al equipo de edición hasta la versión final.</span><span class="t" lang="en">Building the piece from concept and guiding the editing team through to the final cut.</span></p>
+          <p><span class="t" lang="es">Construcción del guion, supervisión de la voz en off y revisión de la edición y los subtítulos, con dirección del equipo de edición.</span><span class="t" lang="en">Building the script, supervising the voiceover and reviewing the edit and the subtitles, while leading the editing team.</span></p>
           <a class="project-link" href="https://www.instagram.com/reel/C_DqNmFJfpg/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
         </div>
       </li>
 
       <!-- 04 -->
-      <li class="project accent-1" data-cat="diseno copy" data-media="imagenes/04-cita-cerlalc.jpg">
+      <li class="project accent-1" data-cat="guion copy" data-formato="post" data-media="imagenes/04-cita-cerlalc.jpg">
         <div class="project-thumb">
           <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="9.5" r="1.2"/><circle cx="15" cy="9.5" r="1.2"/><circle cx="9.5" cy="15" r="1.2"/></svg>
           <span class="media-badge">Post</span>
         </div>
         <div class="project-body">
-          <p class="project-cat"><span class="t" lang="es">Copy · Diseño</span><span class="t" lang="en">Copy · Design</span></p>
+          <p class="project-cat"><span class="t" lang="es">Guion · Concepto · Copy</span><span class="t" lang="en">Script · Concept · Copy</span></p>
           <h3><span class="t" lang="es">Post sobre bibliotecas · Cerlalc</span><span class="t" lang="en">Libraries post · Cerlalc</span></h3>
-          <p><span class="t" lang="es">Construcción y guía de la pieza: selección de la cita de la dirección, jerarquía tipográfica y créditos sobre la imagen.</span><span class="t" lang="en">Building and directing the piece: selecting the quote from the director, type hierarchy and credits over the image.</span></p>
+          <p><span class="t" lang="es">Búsqueda de las palabras certeras para guiar la pieza, acompañamiento al equipo de diseño y supervisión de ortografía y jerarquía tipográfica.</span><span class="t" lang="en">Finding the right words to guide the piece, support to the design team and review of spelling and type hierarchy.</span></p>
           <a class="project-link" href="https://www.instagram.com/p/DAyZpxqRaQZ/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
         </div>
       </li>
 
       <!-- 05 -->
-      <li class="project accent-3" data-cat="guion" data-media="videos/05-seminario-primera-infancia.mp4">
+      <li class="project accent-3" data-cat="edicion" data-media="videos/05-seminario-primera-infancia.mp4">
         <div class="project-thumb">
           <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
           <span class="media-badge">Reel</span>
         </div>
         <div class="project-body">
-          <p class="project-cat">EAFIT · OEI</p>
+          <p class="project-cat"><span class="t" lang="es">Edición</span><span class="t" lang="en">Editing</span></p>
           <h3><span class="t" lang="es">III Seminario Iberoamericano de Primera Infancia</span><span class="t" lang="en">3rd Ibero-American Early Childhood Seminar</span></h3>
-          <p><span class="t" lang="es">Creación del guion y acompañamiento a los equipos de comunicación de EAFIT y la OEI para la difusión del seminario.</span><span class="t" lang="en">Script writing and hands-on direction for the communications teams at EAFIT and OEI to promote the seminar.</span></p>
-          <a class="project-link" href="https://www.instagram.com/reel/C-nNPLqpuHM/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
+          <p><span class="t" lang="es">Edición del video enviado remotamente y trabajo conjunto con los equipos de comunicación de EAFIT y la OEI para difundir el seminario.</span><span class="t" lang="en">Editing of the footage sent remotely and joint work with the communications teams at EAFIT and OEI to promote the seminar.</span></p>
+          <a class="project-link" href="https://www.instagram.com/reel/C-_EZDMJWIH/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
         </div>
       </li>
 
       <!-- 06 -->
-      <li class="project accent-2" data-cat="video" data-media="videos/06-edicion-paula-demattia.mp4">
+      <li class="project accent-2" data-cat="edicion" data-media="videos/06-edicion-paula-demattia.mp4">
         <div class="project-thumb">
           <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="m15 10 5-3v10l-5-3z"/><rect x="2" y="6" width="13" height="12" rx="2"/></svg>
           <span class="media-badge">Reel</span>
         </div>
         <div class="project-body">
-          <p class="project-cat"><span class="t" lang="es">Edición audiovisual</span><span class="t" lang="en">Video editing</span></p>
+          <p class="project-cat"><span class="t" lang="es">Edición</span><span class="t" lang="en">Editing</span></p>
           <h3><span class="t" lang="es">Edición audiovisual · Paula DeMattia</span><span class="t" lang="en">Video editing · Paula DeMattia</span></h3>
-          <p><span class="t" lang="es">Montaje, ritmo y musicalización de una pieza pensada para el consumo en vertical.</span><span class="t" lang="en">Editing, pacing and sound design for a piece built for vertical consumption.</span></p>
+          <p><span class="t" lang="es">Montaje, ritmo y musicalización de una pieza pensada para el consumo en vertical, cuidando que el corte sostenga la atención.</span><span class="t" lang="en">Editing, pacing and sound design for a piece built for vertical consumption, with cuts that hold the viewer's attention.</span></p>
           <a class="project-link" href="https://www.instagram.com/reel/DDX0auQJAkm/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
         </div>
       </li>
 
       <!-- 07 -->
-      <li class="project accent-1" data-cat="diseno copy" data-carrusel data-media="imagenes/carrusel-zodiaco-demattia/01.jpg">
+      <li class="project accent-1" data-cat="guion copy" data-formato="post" data-carrusel data-media="imagenes/carrusel-zodiaco-demattia/01.jpg">
         <div class="project-thumb">
           <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M4 8v8M20 8v8"/></svg>
           <span class="media-badge">Carrusel</span>
         </div>
         <div class="project-body">
-          <p class="project-cat"><span class="t" lang="es">Carrusel · Copy · Diseño</span><span class="t" lang="en">Carousel · Copy · Design</span></p>
+          <p class="project-cat"><span class="t" lang="es">Guion · Concepto · Copy</span><span class="t" lang="en">Script · Concept · Copy</span></p>
           <h3><span class="t" lang="es">Signos del zodiaco migratorios · Paula Demattia</span><span class="t" lang="en">Immigration zodiac signs · Paula Demattia</span></h3>
-          <p><span class="t" lang="es">Concepto, copy y diseño de un carrusel que traduce trámites migratorios a humor: un signo por lámina, con jerarquía visual que sostiene la lectura hasta el final.</span><span class="t" lang="en">Concept, copy and design for a carousel that turns immigration paperwork into humor: one sign per slide, with a visual hierarchy that carries the reader to the end.</span></p>
+          <p><span class="t" lang="es">Creación de concepto, copy y acompañamiento al equipo de diseño hasta su publicación. Un carrusel que traduce trámites migratorios a humor.</span><span class="t" lang="en">Concept and copy creation, plus support to the design team through publication. A carousel that turns immigration paperwork into humor.</span></p>
           <a class="project-link" href="https://www.instagram.com/p/DDpaX1BptRD/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
         </div>
       </li>
 
-      <!-- 08 -->
-      <li class="project accent-1" data-cat="diseno copy" data-media="imagenes/08-diseno-textos.jpg">
-        <div class="project-thumb">
-          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M12 19l7-7-4-4-7 7v4z"/><path d="M15 5l4 4"/><path d="M4 20h6"/></svg>
-          <span class="media-badge">Post</span>
-        </div>
-        <div class="project-body">
-          <p class="project-cat"><span class="t" lang="es">Diseño · Redacción</span><span class="t" lang="en">Design · Copy</span></p>
-          <h3><span class="t" lang="es">Acompañamiento en diseño y textos</span><span class="t" lang="en">Design and copy direction</span></h3>
-          <p><span class="t" lang="es">Dirección del equipo de diseño y redacción de los textos de la publicación.</span><span class="t" lang="en">Directing the design team and writing the copy for the post.</span></p>
-          <a class="project-link" href="https://www.instagram.com/p/DKIFxm3Sn8s/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
-        </div>
-      </li>
-
       <!-- 09 -->
-      <li class="project accent-3" data-cat="guion video" data-media="videos/09-guion-tecnico-mezcaluna.mp4">
+      <li class="project accent-3" data-cat="guion copy" data-media="videos/09-guion-tecnico-mezcaluna.mp4">
         <div class="project-thumb">
           <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 15h5M14 15h4"/></svg>
           <span class="media-badge">Reel</span>
         </div>
         <div class="project-body">
-          <p class="project-cat"><span class="t" lang="es">Guion técnico · Edición</span><span class="t" lang="en">Technical script · Editing</span></p>
-          <h3><span class="t" lang="es">Guion técnico y edición · Mezcaluna</span><span class="t" lang="en">Technical script and editing · Mezcaluna</span></h3>
-          <p><span class="t" lang="es">Guion técnico de la pieza y acompañamiento al equipo de edición hasta el corte final.</span><span class="t" lang="en">Technical script for the piece plus hands-on support to the editing team through final cut.</span></p>
-          <a class="project-link" href="https://www.instagram.com/reel/DC1y0Vup_4w/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
-        </div>
-      </li>
-
-      <!-- 10 -->
-      <li class="project accent-4" data-cat="copy diseno" data-media="imagenes/10-textos-bilingues.jpg">
-        <div class="project-thumb">
-          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 6h10M5 6c0 6-2 9-2 9M8 6c0 5 3 8 6 9"/><path d="M13 20l4-9 4 9M14.5 17h5"/></svg>
-          <span class="media-badge">Post</span>
-        </div>
-        <div class="project-body">
-          <p class="project-cat"><span class="t" lang="es">Bilingüe · Diseño</span><span class="t" lang="en">Bilingual · Design</span></p>
-          <h3><span class="t" lang="es">Textos en español e inglés</span><span class="t" lang="en">Copy in Spanish and English</span></h3>
-          <p><span class="t" lang="es">Redacción bilingüe acompañada de diseño gráfico, manteniendo la misma voz en los dos idiomas.</span><span class="t" lang="en">Bilingual copywriting paired with graphic design, holding one voice across both languages.</span></p>
-          <a class="project-link" href="https://www.instagram.com/p/DHMpvRmu0Wr/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
-        </div>
-      </li>
-
-      <!-- 11 -->
-      <li class="project accent-1" data-cat="diseno" data-media="imagenes/11-contenido-guia-grafica.jpg">
-        <div class="project-thumb">
-          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18 4.5 4.5 0 0 0 0-9 4.5 4.5 0 0 1 0-9z"/></svg>
-          <span class="media-badge">Post</span>
-        </div>
-        <div class="project-body">
-          <p class="project-cat"><span class="t" lang="es">Contenido · Diseño</span><span class="t" lang="en">Content · Design</span></p>
-          <h3><span class="t" lang="es">Creación de contenido y guía gráfica</span><span class="t" lang="en">Content creation and design direction</span></h3>
-          <p><span class="t" lang="es">Desarrollo del contenido y guía al equipo de diseño para llevarlo a la pieza final.</span><span class="t" lang="en">Content development plus guidance to the design team to take it to the final piece.</span></p>
-          <a class="project-link" href="https://www.instagram.com/p/DKNuyN8tZHD/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
+          <p class="project-cat"><span class="t" lang="es">Guion · Concepto · Copy</span><span class="t" lang="en">Script · Concept · Copy</span></p>
+          <h3><span class="t" lang="es">Guion y presentación en cámara · Mezcaluna</span><span class="t" lang="en">Script and on-camera hosting · Mezcaluna</span></h3>
+          <p><span class="t" lang="es">Propuesta de edición a partir del brief del cliente y dirección del equipo, junto con la coordinación de comunicaciones y los filmmakers.</span><span class="t" lang="en">Editing proposal built from the client's brief and direction of the team, alongside the communications coordination and the filmmakers.</span></p>
+          <a class="project-link" href="https://www.instagram.com/reel/DRk24oAjNzL/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
         </div>
       </li>
 
       <!-- 12 -->
-      <li class="project accent-5" data-cat="camara video" data-media="videos/12-presentacion-votacion-premio.mp4">
+      <li class="project accent-5" data-cat="camara" data-media="videos/12-presentacion-votacion-premio.mp4">
         <div class="project-thumb">
           <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg>
           <span class="media-badge">Reel</span>
         </div>
         <div class="project-body">
-          <p class="project-cat"><span class="t" lang="es">En cámara · Edición</span><span class="t" lang="en">On camera · Editing</span></p>
+          <p class="project-cat"><span class="t" lang="es">En cámara</span><span class="t" lang="en">On camera</span></p>
           <h3><span class="t" lang="es">Votación del Premio Iberoamericano de Artes Visuales</span><span class="t" lang="en">Ibero-American Visual Arts Award voting</span></h3>
-          <p><span class="t" lang="es">De la grabación al montaje: presentación frente a cámara y edición de la pieza que explica el proceso de votación.</span><span class="t" lang="en">From shoot to cut: on-camera hosting and editing of the piece explaining the voting process.</span></p>
+          <p><span class="t" lang="es">Creación del guion de presentación y grabación frente a cámara de la pieza que anuncia la votación del premio.</span><span class="t" lang="en">Writing of the presentation script and on-camera shoot for the piece announcing the award's voting stage.</span></p>
           <a class="project-link" href="https://www.instagram.com/reel/C0heiFkJkMz/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
         </div>
       </li>
 
-      <!-- 13 -->
-      <li class="project accent-2" data-cat="crisis video" data-media="videos/13-crisis-smeat-and-hueso.mp4">
+      <!-- 16 · Carrusel de 3 láminas.
+           El data-media apunta a la primera; las demás se buscan solas
+           mientras existan 02.jpg, 03.jpg... en la misma carpeta.
+           Esta pieza NO lleva enlace a Instagram: en su lugar va la nota
+           sobre el cierre del local. -->
+      <li class="project accent-2" data-cat="guion copy" data-formato="9x16" data-carrusel data-media="imagenes/carrusel-tacos-maria-bonita/01.jpg">
         <div class="project-thumb">
-          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 9v5M12 17h.01"/></svg>
-          <span class="media-badge">Reel</span>
+          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M4 8v8M20 8v8"/></svg>
+          <span class="media-badge">Carrusel</span>
         </div>
         <div class="project-body">
-          <p class="project-cat"><span class="t" lang="es">Gestión de crisis</span><span class="t" lang="en">Crisis management</span></p>
-          <h3><span class="t" lang="es">Respuesta a comentarios negativos · Smeat and Hueso</span><span class="t" lang="en">Answering negative comments · Smeat and Hueso</span></h3>
-          <p><span class="t" lang="es">Construcción, guion, planos y edición del video de respuesta a comentarios negativos, sin perder el tono de marca.</span><span class="t" lang="en">Concept, script, shot list and edit of the video answering negative comments, without losing the brand's tone.</span></p>
-          <a class="project-link" href="https://www.instagram.com/reel/DE5dR_YqeJd/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
+          <p class="project-cat"><span class="t" lang="es">Guion · Concepto · Copy</span><span class="t" lang="en">Script · Concept · Copy</span></p>
+          <h3><span class="t" lang="es">Campaña de apertura · Tacos María Bonita</span><span class="t" lang="en">Opening campaign · Tacos María Bonita</span></h3>
+          <p><span class="t" lang="es">Creación del copy y acompañamiento de ideas: brainstorming con el equipo de diseño y construcción del moodboard de la campaña.</span><span class="t" lang="en">Copy creation and idea direction: brainstorming with the design team and building the moodboard for the campaign.</span></p>
+          <p class="project-note">
+            <span class="t" lang="es">El establecimiento cesó operaciones por motivos extraoficiales. En esa ubicación opera actualmente Mezcaluna.</span>
+            <span class="t" lang="en">The venue ceased operations for unofficial reasons. Mezcaluna currently operates at that location.</span>
+          </p>
         </div>
       </li>
 
-      <!-- 14 -->
-      <li class="project accent-3" data-cat="guion" data-media="videos/14-guion-locucion.mp4">
+      <!-- 17 · Video de apertura. Misma marca que la pieza anterior, así
+           que lleva la misma nota sobre el cierre y tampoco lleva enlace. -->
+      <li class="project accent-2" data-cat="guion copy" data-media="videos/17-apertura-tacos-maria-bonita.mp4">
         <div class="project-thumb">
-          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 12h3l2-5 3 10 2.5-7 2 4h5"/></svg>
+          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
           <span class="media-badge">Reel</span>
         </div>
         <div class="project-body">
-          <p class="project-cat"><span class="t" lang="es">Guion · Locución</span><span class="t" lang="en">Script · Voiceover</span></p>
-          <h3><span class="t" lang="es">Guion, locución en off y guion técnico</span><span class="t" lang="en">Script, voiceover and technical script</span></h3>
-          <p><span class="t" lang="es">Pieza completa: guion literario, guion técnico y locución en off con voz propia.</span><span class="t" lang="en">A full piece: creative script, technical script and voiceover in my own voice.</span></p>
-          <a class="project-link" href="https://www.instagram.com/reel/DGrNl6PMbDG/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
+          <p class="project-cat"><span class="t" lang="es">Guion · Concepto · Copy</span><span class="t" lang="en">Script · Concept · Copy</span></p>
+          <h3><span class="t" lang="es">Video de apertura · Tacos María Bonita</span><span class="t" lang="en">Opening video · Tacos María Bonita</span></h3>
+          <p><span class="t" lang="es">Copy y concepto de la pieza en video que abre la campaña, construida sobre el mismo moodboard y el mismo tono del carrusel.</span><span class="t" lang="en">Copy and concept for the video piece that opens the campaign, built on the same moodboard and tone as the carousel.</span></p>
+          <p class="project-note">
+            <span class="t" lang="es">El establecimiento cesó operaciones por motivos extraoficiales. En esa ubicación opera actualmente Mezcaluna.</span>
+            <span class="t" lang="en">The venue ceased operations for unofficial reasons. Mezcaluna currently operates at that location.</span>
+          </p>
         </div>
       </li>
 
-      <!-- 15 -->
-      <li class="project accent-6" data-cat="guion" data-media="videos/15-guion-tecnico-ia.mp4">
+      <!-- 18 · Recorte de podcast en 9:16. Cuando exista el enlace a la
+           publicación, se reemplaza la nota del final por:
+           <a class="project-link" href="URL" target="_blank" rel="noopener noreferrer">
+             <span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span>
+           </a> -->
+      <li class="project accent-6" data-cat="edicion" data-media="videos/18-supernova-podcast.mp4">
         <div class="project-thumb">
-          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="5" y="8" width="14" height="10" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5"/></svg>
+          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
           <span class="media-badge">Reel</span>
         </div>
         <div class="project-body">
-          <p class="project-cat"><span class="t" lang="es">Guion técnico · IA</span><span class="t" lang="en">Technical script · AI</span></p>
-          <h3><span class="t" lang="es">Guion técnico con voz en off por IA</span><span class="t" lang="en">Technical script with AI voiceover</span></h3>
-          <p><span class="t" lang="es">Experimentación con voz generada por IA sobre un guion técnico escrito y cronometrado a mano.</span><span class="t" lang="en">Experimenting with an AI-generated voice over a technical script written and timed by hand.</span></p>
-          <a class="project-link" href="https://www.instagram.com/reel/DK2FZf_xkMS/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver en Instagram →</span><span class="t" lang="en">View on Instagram →</span></a>
+          <p class="project-cat"><span class="t" lang="es">Edición</span><span class="t" lang="en">Editing</span></p>
+          <h3><span class="t" lang="es">Manejo de redes · Supernova Podcast</span><span class="t" lang="en">Social media management · Supernova Podcast</span></h3>
+          <p><span class="t" lang="es">Selección de los momentos más interesantes de cada episodio, recorte, subtitulación, edición y publicación en Instagram y TikTok.</span><span class="t" lang="en">Selection of the most interesting moments of each episode, clipping, subtitling, editing and publishing on Instagram and TikTok.</span></p>
+        </div>
+      </li>
+
+      <!-- 19 · Presentación corporativa de 13 láminas. Se ve como carrusel:
+           las láminas están en imagenes/carrusel-kaizen-app/01.jpg … 13.jpg.
+           Lleva data-formato="post" porque es horizontal (16:9) y, como los
+           posts, se agrupa al final para que las filas queden parejas. -->
+      <li class="project accent-4" data-cat="diseno" data-formato="lamina" data-carrusel data-media="imagenes/carrusel-kaizen-app/01.jpg">
+        <div class="project-thumb">
+          <svg class="glyph" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span class="media-badge"><span class="t" lang="es">Presentación</span><span class="t" lang="en">Deck</span></span>
+        </div>
+        <div class="project-body">
+          <p class="project-cat"><span class="t" lang="es">Diseño</span><span class="t" lang="en">Design</span></p>
+          <h3><span class="t" lang="es">Presentación corporativa · Kaizen App</span><span class="t" lang="en">Corporate deck · Kaizen App</span></h3>
+          <p><span class="t" lang="es">Diseño propio y ejecución de los textos: construcción del relato, jerarquía de la información y línea gráfica para explicar un producto técnico con claridad.</span><span class="t" lang="en">Own design and copy execution: building the narrative, information hierarchy and visual style to explain a technical product clearly.</span></p>
+          <p class="project-note">
+            <span class="t" lang="es">Se retiró la información sensible de la organización antes de compartir esta pieza, por lo que algunas láminas pueden verse incompletas o fuera de secuencia. Se publica únicamente como muestra del trabajo de diseño y redacción.</span>
+            <span class="t" lang="en">Sensitive organizational information was removed before sharing this piece, so some slides may look incomplete or out of sequence. It is published only as a sample of the design and copywriting work.</span>
+          </p>
         </div>
       </li>
 
@@ -998,6 +1913,137 @@ footer{ background:var(--espresso); color:rgba(251,246,240,.7); padding-block:2.
         <span class="t" lang="en"><strong>About the video quality:</strong> the pieces in this portfolio are compressed to low quality, the format used for web upload so the page loads fast. Every project is produced and delivered in <strong>4K</strong>, as MP4 or AVI depending on each client's request.</span>
       </span>
     </p>
+  </div>
+
+  <!-- ---------------------------- UX / UI ----------------------------
+       👉 EDITAR: los títulos y textos "Lorem ipsum..." son de relleno.
+       👉 data-media = captura del proyecto (jpg o png) dentro de "imagenes".
+          Mientras no exista, la tarjeta muestra su ícono de color.
+       👉 Los tres enlaces de cada tarjeta salen apagados en gris mientras
+          el href siga siendo "#". Pega la URL real y se encienden solos.
+       👉 El caso de estudio usa data-informe: guarda el PDF en la carpeta
+          "informes" con ese nombre y el enlace se activa al cargar.
+       ------------------------------------------------------------------- -->
+  <div class="wrap reveal ux-block" id="uxui">
+    <p class="eyebrow">UX/UI</p>
+    <h3 class="ux-title">
+      <span class="t" lang="es">Diseño UX/UI</span>
+      <span class="t" lang="en">UX/UI design</span>
+    </h3>
+    <p class="lead" style="margin-top:1rem">
+      <span class="t" lang="es">Casos de UX/UI: investigación, prototipo navegable y entrega al equipo de desarrollo.</span>
+      <span class="t" lang="en">UX/UI case studies: research, clickable prototype and handoff to the development team.</span>
+    </p>
+
+    <!-- 👉 SECCIÓN EN CONSTRUCCIÓN
+         Este aviso ocupa el lugar de las cuatro tarjetas de UX/UI mientras los
+         casos no estén listos. Para volver a publicarlos: borra este bloque
+         .soon y recupera la <ul class="ux-list"> del historial de git: el
+         comando  git show d005c1b:index.html  trae la versión que las tenía. -->
+    <div class="soon">
+      <span class="soon-icon" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/><path d="M12 7.4V12l3.1 1.9"/>
+        </svg>
+      </span>
+
+      <p class="soon-tag">
+        <span class="t" lang="es">Próximamente</span>
+        <span class="t" lang="en">Coming soon</span>
+      </p>
+
+      <h4>
+        <span class="t" lang="es">Sección en construcción</span>
+        <span class="t" lang="en">Section under construction</span>
+      </h4>
+
+      <p>
+        <span class="t" lang="es">Estoy preparando los casos de UX/UI con el mismo nivel de detalle que el resto del portafolio: investigación, decisiones de diseño y prototipo. Estarán disponibles muy pronto.</span>
+        <span class="t" lang="en">I'm putting together the UX/UI case studies with the same level of detail as the rest of the portfolio: research, design decisions and prototype. They'll be online very soon.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ RESULTADOS DE PAUTA ============================
+     👉 EDITAR: los textos en "Lorem ipsum..." son de relleno. Reemplázalos
+        por lo que se hizo de forma estratégica en cada campaña.
+     👉 Cada tarjeta lleva tres datos principales (.campaign-stats) con su
+        etiqueta, y debajo el periodo en el que corrió la campaña.
+     👉 data-informe = ruta del PDF. Crea una carpeta "informes" al lado de
+        este archivo y guarda ahí los PDF con esos nombres. Mientras el PDF
+        no exista, el botón "Ver caso" se queda apagado en gris y no se
+        puede pulsar: la página no muestra enlaces rotos.
+     ============================================================================ -->
+<section id="resultados" class="accent-5">
+  <div class="wrap reveal">
+    <p class="eyebrow"><span class="t" lang="es">Resultados</span><span class="t" lang="en">Results</span></p>
+    <h2><span class="t" lang="es">Pauta con <span class="hl">resultados</span></span><span class="t" lang="en">Paid media that <span class="hl">performs</span></span></h2>
+    <p class="lead" style="margin-top:1.2rem">
+      <span class="t" lang="es">Tres de las ocho cuentas que manejé en simultáneo. Cada tarjeta resume la campaña con sus cifras reales y abre el caso completo en PDF.</span>
+      <span class="t" lang="en">Three of the eight accounts I ran simultaneously. Each card sums up the campaign with its real figures and opens the full case study in PDF.</span>
+    </p>
+
+    <ul class="campaigns">
+
+      <!-- Campaña 01 -->
+      <li class="campaign accent-2" data-informe="informes/01-campana.pdf">
+        <p class="project-cat">Meta Ads · Google Ads</p>
+        <h3><span class="t" lang="es">Estrategia multicanal para conversaciones y reservas</span><span class="t" lang="en">Multichannel strategy for conversations and bookings</span></h3>
+        <p class="campaign-copy">
+          <span class="t" lang="es">Restaurante de cocina de autor con ticket alto. Meta Ads generó las conversaciones y Google Ads capturó la búsqueda activa, con costos por resultado casi idénticos en etapas opuestas de la decisión.</span>
+          <span class="t" lang="en">Signature-cuisine restaurant with a high ticket. Meta Ads generated the conversations and Google Ads captured active search, with nearly identical cost per result at opposite stages of the decision.</span>
+        </p>
+
+        <ul class="campaign-stats">
+          <li><b><span class="t" lang="es">USD 1.102,85</span><span class="t" lang="en">USD 1,102.85</span></b><small><span class="t" lang="es">Inversión</span><span class="t" lang="en">Spend</span></small></li>
+          <li><b>541</b><small><span class="t" lang="es">Resultados comerciales</span><span class="t" lang="en">Commercial results</span></small></li>
+          <li><b><span class="t" lang="es">USD 2,04</span><span class="t" lang="en">USD 2.04</span></b><small><span class="t" lang="es">Costo / resultado</span><span class="t" lang="en">Cost / result</span></small></li>
+        </ul>
+
+        <p class="campaign-period"><span class="t" lang="es">Enero 2026</span><span class="t" lang="en">January 2026</span></p>
+        <a class="project-link campaign-link" href="informes/01-campana.pdf" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver caso →</span><span class="t" lang="en">View case →</span></a>
+      </li>
+
+      <!-- Campaña 02 -->
+      <li class="campaign accent-5" data-informe="informes/02-campana.pdf">
+        <p class="project-cat">Meta Ads · Embudo completo</p>
+        <h3><span class="t" lang="es">Embudo completo: reconocimiento, tráfico e interacción</span><span class="t" lang="en">Full funnel: awareness, traffic and engagement</span></h3>
+        <p class="campaign-copy">
+          <span class="t" lang="es">Bar en una zona con alta concentración de locales similares. Los tres objetivos se trabajaron en paralelo y el costo por conversación bajó de USD 1,90 a USD 1,68 entre periodos, con la misma inversión diaria.</span>
+          <span class="t" lang="en">A bar in an area packed with similar venues. The three objectives ran in parallel and cost per conversation dropped from USD 1.90 to USD 1.68 between periods, on the same daily spend.</span>
+        </p>
+
+        <ul class="campaign-stats">
+          <li><b>508</b><small><span class="t" lang="es">Conversaciones</span><span class="t" lang="en">Conversations</span></small></li>
+          <li><b><span class="t" lang="es">USD 1,68</span><span class="t" lang="en">USD 1.68</span></b><small><span class="t" lang="es">Costo / conversación</span><span class="t" lang="en">Cost / conversation</span></small></li>
+          <li><b><span class="t" lang="es">16.971</span><span class="t" lang="en">16,971</span></b><small><span class="t" lang="es">Visitas al perfil</span><span class="t" lang="en">Profile visits</span></small></li>
+        </ul>
+
+        <p class="campaign-period"><span class="t" lang="es">Enero – 16 de febrero 2026</span><span class="t" lang="en">January – 16 February 2026</span></p>
+        <a class="project-link campaign-link" href="informes/02-campana.pdf" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver caso →</span><span class="t" lang="en">View case →</span></a>
+      </li>
+
+      <!-- Campaña 03 -->
+      <li class="campaign accent-3" data-informe="informes/03-campana.pdf">
+        <p class="project-cat">Meta Ads · Presupuesto reducido</p>
+        <h3><span class="t" lang="es">Conversaciones y reservas con presupuesto reducido</span><span class="t" lang="en">Conversations and bookings on a small budget</span></h3>
+        <p class="campaign-copy">
+          <span class="t" lang="es">Restaurante familiar de almuerzo diario con competencia directa a corta distancia. Todo el presupuesto fue a mensajes y reservas, con audiencia hiperlocal y USD 6,44 de inversión diaria.</span>
+          <span class="t" lang="en">Family restaurant serving daily lunch, with direct competition a block away. The entire budget went to messages and bookings, with a hyperlocal audience and USD 6.44 in daily spend.</span>
+        </p>
+
+        <ul class="campaign-stats">
+          <li><b><span class="t" lang="es">USD 199,78</span><span class="t" lang="en">USD 199.78</span></b><small><span class="t" lang="es">Inversión</span><span class="t" lang="en">Spend</span></small></li>
+          <li><b>72</b><small><span class="t" lang="es">Conversaciones</span><span class="t" lang="en">Conversations</span></small></li>
+          <li><b><span class="t" lang="es">USD 2,77</span><span class="t" lang="en">USD 2.77</span></b><small><span class="t" lang="es">Costo / conversación</span><span class="t" lang="en">Cost / conversation</span></small></li>
+        </ul>
+
+        <p class="campaign-period"><span class="t" lang="es">Enero 2026</span><span class="t" lang="en">January 2026</span></p>
+        <a class="project-link campaign-link" href="informes/03-campana.pdf" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ver caso →</span><span class="t" lang="en">View case →</span></a>
+      </li>
+
+    </ul>
   </div>
 </section>
 
@@ -1202,6 +2248,22 @@ footer{ background:var(--espresso); color:rgba(251,246,240,.7); padding-block:2.
   </div>
 </div>
 
+<!-- ============ BOTÓN VOLVER ARRIBA + CURSOR ============
+     El botón aparece al hacer scroll (el aro exterior marca cuánto
+     llevas de la página). El cursor es decorativo: el script solo lo
+     enciende en escritorio con mouse. -->
+<button class="to-top" id="toTop" type="button" aria-label="Volver arriba" title="Volver arriba">
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+    <path d="M12 19V5" stroke-linecap="round"/>
+    <path d="M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<div class="cursor" id="cursor" aria-hidden="true">
+  <span class="cursor-ring"></span>
+  <span class="cursor-dot"></span>
+</div>
+
 <!-- ============================ FOOTER ============================ -->
 <footer>
   <div class="wrap footer-inner">
@@ -1254,6 +2316,22 @@ links.addEventListener('click', (e) => {
   if (e.target.closest('a')) { links.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); }
 });
 
+// ---------- Submenú de Portafolio ----------
+// En escritorio también se abre al pasar el mouse (eso lo hace el CSS);
+// esto cubre el clic, el teclado y las pantallas táctiles, donde no hay hover.
+document.querySelectorAll('.has-sub').forEach(item => {
+  const boton = item.querySelector('.nav-sub-toggle');
+  const abrir = (v) => { item.dataset.open = String(v); boton.setAttribute('aria-expanded', String(v)); };
+  boton.addEventListener('click', (e) => {
+    e.stopPropagation();
+    abrir(item.dataset.open !== 'true');
+  });
+  // Al elegir una opción, se cierra el submenú (y con él el menú móvil).
+  item.querySelectorAll('.nav-sub a').forEach(a => a.addEventListener('click', () => abrir(false)));
+  document.addEventListener('click', (e) => { if (!item.contains(e.target)) abrir(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') abrir(false); });
+});
+
 // ---------- Filtros del portafolio ----------
 // data-cat puede tener varias categorías separadas por espacio.
 const filters  = document.querySelectorAll('.filter');
@@ -1290,11 +2368,17 @@ let   slideIsVideo = false;
 function renderSlide(alt){
   lightboxBox.innerHTML = '';
   const node = document.createElement(slideIsVideo ? 'video' : 'img');
+  // Las piezas horizontales (láminas de presentación) necesitan una
+  // ventana mucho más ancha que un reel vertical. Se mide la pieza real
+  // en cuanto carga y se le avisa al CSS con la clase is-landscape.
+  const medir = (ancho, alto) => lightbox.classList.toggle('is-landscape', ancho > alto);
   if (slideIsVideo) {
     node.controls = true; node.autoplay = true; node.playsInline = true;
     node.setAttribute('playsinline', '');
+    node.addEventListener('loadedmetadata', () => medir(node.videoWidth, node.videoHeight));
   } else {
     node.alt = alt;
+    node.addEventListener('load', () => medir(node.naturalWidth, node.naturalHeight));
   }
   node.src = slides[slideIndex];
   lightboxBox.appendChild(node);
@@ -1318,11 +2402,17 @@ function openLightbox(list, isVideo, titleEl, igHref){
   lightbox.classList.toggle('is-gallery', slides.length > 1);
 
   const en = document.documentElement.getAttribute('data-lang') === 'en';
-  lightboxCap.textContent = titulo + ' · ';
-  const a = document.createElement('a');
-  a.href = igHref; a.target = '_blank'; a.rel = 'noopener noreferrer';
-  a.textContent = en ? 'View on Instagram' : 'Ver en Instagram';
-  lightboxCap.appendChild(a);
+  // Si la pieza todavía no tiene enlace a la publicación, el pie muestra
+  // solo el título: no se ofrece un "Ver en Instagram" que no lleva a nada.
+  if (igHref && igHref !== '#') {
+    lightboxCap.textContent = titulo + ' · ';
+    const a = document.createElement('a');
+    a.href = igHref; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.textContent = en ? 'View on Instagram' : 'Ver en Instagram';
+    lightboxCap.appendChild(a);
+  } else {
+    lightboxCap.textContent = titulo;
+  }
 
   lightbox.classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -1333,7 +2423,7 @@ function closeLightbox(){
   const v = lightboxBox.querySelector('video');
   if (v) v.pause();
   lightboxBox.innerHTML = '';
-  lightbox.classList.remove('open', 'is-gallery');
+  lightbox.classList.remove('open', 'is-gallery', 'is-landscape');
   document.body.style.overflow = '';
   if (lastFocused) lastFocused.focus();
 }
@@ -1384,13 +2474,19 @@ const cargaDiferida = ('IntersectionObserver' in window)
     }, { rootMargin: '600px 0px' })
   : null;
 
-document.querySelectorAll('#projects .project[data-media]').forEach((card, i) => {
+// Alcanza las piezas de Instagram y también las tarjetas UX: las dos
+// usan data-media y la misma estructura de miniatura, título y enlace.
+document.querySelectorAll('#portafolio [data-media]').forEach((card, i) => {
   const src = (card.dataset.media || '').trim();
   if (!src) return;
 
   const thumb   = card.querySelector('.project-thumb');
   const titleEl = card.querySelector('h3');
-  const igHref  = card.querySelector('.project-link').href;
+  // Se lee el atributo, no la propiedad: un href="#" se resuelve como
+  // la URL de la página y no habría forma de saber que falta el enlace.
+  // Puede no haber enlace: hay piezas cuya publicación ya no existe.
+  const enlacePieza = card.querySelector('.project-link');
+  const igHref  = enlacePieza ? enlacePieza.getAttribute('href') : null;
   const isVideo = ES_VIDEO.test(src);
 
   let media;
@@ -1473,6 +2569,211 @@ if ('IntersectionObserver' in window) {
   reveals.forEach(el => io.observe(el));
 } else {
   reveals.forEach(el => el.classList.add('visible'));
+}
+
+// ---------- Enlaces todavía sin destino ----------
+// Un enlace apagado se ve en gris y no se puede pulsar. Se apaga en
+// dos casos: cuando el href sigue siendo "#" (falta pegar la URL) y
+// cuando apunta a un PDF que aún no está en la carpeta. Así la página
+// nunca muestra un enlace que lleva a un error 404.
+function apaga(enlace){
+  enlace.classList.add('is-pending');
+  enlace.setAttribute('aria-disabled', 'true');
+  enlace.setAttribute('tabindex', '-1');
+}
+function enciende(enlace){
+  enlace.classList.remove('is-pending');
+  enlace.removeAttribute('aria-disabled');
+  enlace.removeAttribute('tabindex');
+}
+
+// 1) Enlaces sin URL: se quedan apagados hasta que se pegue la buena.
+document.querySelectorAll('.project-link[href="#"]').forEach(apaga);
+
+// 2) Informes y casos de estudio en PDF: se comprueba si el archivo existe.
+document.querySelectorAll('[data-informe]').forEach(tarjeta => {
+  const ruta   = tarjeta.dataset.informe;
+  const enlace = [...tarjeta.querySelectorAll('a')]
+                   .find(a => a.getAttribute('href') === ruta);
+  if (!enlace || !ruta) return;
+
+  apaga(enlace);
+  fetch(ruta, { method: 'HEAD' })
+    .then(r => { if (r.ok) enciende(enlace); })
+    .catch(() => {});
+});
+
+// ---------- Retrato: paralaje suave ----------
+// El retrato sigue al puntero unos pocos píxeles y se queda un poco
+// atrás al hacer scroll. Da profundidad sin que se note el truco.
+// Solo se calcula mientras el hero está en pantalla, y nunca si el
+// sistema pide movimiento reducido o el dispositivo es táctil.
+const retrato = document.querySelector('.portrait-wrap');
+if (retrato && !reduceMotion) {
+  const punteroFino = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let metaX = 0, metaY = 0, x = 0, y = 0, desplazo = 0;
+  let heroVisible = true, corriendo = false;
+
+  function arranca(){
+    if (corriendo || !heroVisible) return;
+    corriendo = true;
+    requestAnimationFrame(paso);
+  }
+
+  function paso(){
+    x += (metaX - x) * .08;
+    y += (metaY - y) * .08;
+    retrato.style.setProperty('--px', x.toFixed(4));
+    retrato.style.setProperty('--py', y.toFixed(4));
+    retrato.style.setProperty('--sy', desplazo.toFixed(2) + 'px');
+    corriendo = false;
+    // Sigue animando solo mientras quede distancia por recorrer
+    if (heroVisible && (Math.abs(metaX - x) > .001 || Math.abs(metaY - y) > .001)) arranca();
+  }
+
+  if (punteroFino) {
+    window.addEventListener('mousemove', (e) => {
+      metaX = (e.clientX / window.innerWidth  - .5) * 2;
+      metaY = (e.clientY / window.innerHeight - .5) * 2;
+      arranca();
+    }, { passive:true });
+  }
+
+  window.addEventListener('scroll', () => {
+    desplazo = Math.min(window.scrollY * .07, 30);
+    arranca();
+  }, { passive:true });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entrada]) => {
+      heroVisible = entrada.isIntersecting;
+      if (heroVisible) arranca();
+    }).observe(document.getElementById('inicio'));
+  }
+}
+
+// ---------- Botón "volver arriba" ----------
+// Aparece cuando ya bajaste más de una pantalla y el aro exterior
+// se va llenando según el porcentaje de página recorrido.
+const botonArriba = document.getElementById('toTop');
+if (botonArriba) {
+  let pendiente = false;
+
+  function pintaBoton(){
+    pendiente = false;
+    const alto = document.documentElement.scrollHeight - window.innerHeight;
+    const y = window.scrollY;
+    botonArriba.classList.toggle('is-visible', y > window.innerHeight * 0.6);
+    botonArriba.style.setProperty('--progreso', alto > 0 ? (y / alto).toFixed(4) : 0);
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!pendiente) { pendiente = true; requestAnimationFrame(pintaBoton); }
+  }, { passive:true });
+  window.addEventListener('resize', pintaBoton, { passive:true });
+  pintaBoton();
+
+  botonArriba.addEventListener('click', () => {
+    window.scrollTo({ top:0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+
+  // El texto del botón sigue al idioma elegido
+  const rotulos = { es:'Volver arriba', en:'Back to top' };
+  const idiomaBoton = () => {
+    const l = document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'es';
+    botonArriba.setAttribute('aria-label', rotulos[l]);
+    botonArriba.title = rotulos[l];
+  };
+  idiomaBoton();
+  langButtons.forEach(b => b.addEventListener('click', idiomaBoton));
+}
+
+// ---------- Cursor personalizado ----------
+// Un punto pegado al mouse, un aro que llega medio segundo después y
+// una cola de puntitos con los seis acentos de la paleta. Se enciende
+// solo donde hay mouse de verdad; con movimiento reducido se queda el
+// punto y el aro, pero sin cola y sin retraso.
+const cursor = document.getElementById('cursor');
+const mouseFino = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+if (cursor && mouseFino) {
+  document.documentElement.classList.add('cursor-activo');
+
+  const punto = cursor.querySelector('.cursor-dot');
+  const aro   = cursor.querySelector('.cursor-ring');
+
+  // Cola: seis puntitos, cada uno más pequeño, más pálido y de un acento
+  const COLA = reduceMotion ? 0 : 6;
+  const cola = [];
+  for (let i = 0; i < COLA; i++) {
+    const p = document.createElement('span');
+    p.className = 'cursor-trail';
+    p.style.setProperty('--c-rgb', `var(--c${i + 1}-rgb)`);
+    p.style.setProperty('--d', `${11 - i * 1.1}px`);
+    p.style.setProperty('--o', (0.72 - i * 0.08).toFixed(2));
+    cursor.insertBefore(p, aro);
+    cola.push({ el:p, x:0, y:0 });
+  }
+
+  // Con movimiento reducido todo llega de golpe (factor 1: sin retraso)
+  const SIGUE_PUNTO = reduceMotion ? 1 : .55;
+  const SIGUE_ARO   = reduceMotion ? 1 : .16;
+
+  let ratonX = window.innerWidth / 2, ratonY = window.innerHeight / 2;
+  let puntoX = ratonX, puntoY = ratonY;
+  let aroX   = ratonX, aroY   = ratonY;
+  let vivo = false;
+
+  // Interpolación: cada pieza se acerca a su objetivo un % por cuadro.
+  const acerca = (a, b, f) => a + (b - a) * f;
+  const coloca = (el, x, y) => { el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`; };
+
+  function cuadro(){
+    puntoX = acerca(puntoX, ratonX, SIGUE_PUNTO);
+    puntoY = acerca(puntoY, ratonY, SIGUE_PUNTO);
+    aroX   = acerca(aroX,   ratonX, SIGUE_ARO);
+    aroY   = acerca(aroY,   ratonY, SIGUE_ARO);
+    coloca(punto, puntoX, puntoY);
+    coloca(aro,   aroX,   aroY);
+
+    // Cada puntito persigue al anterior: así se forma la cola
+    let anteriorX = puntoX, anteriorY = puntoY;
+    cola.forEach(p => {
+      p.x = acerca(p.x, anteriorX, .28);
+      p.y = acerca(p.y, anteriorY, .28);
+      coloca(p.el, p.x, p.y);
+      anteriorX = p.x; anteriorY = p.y;
+    });
+
+    requestAnimationFrame(cuadro);
+  }
+  requestAnimationFrame(cuadro);
+
+  // Lo que se puede pulsar: el aro se abre y el punto se encoge
+  const PULSABLE = 'a, button, summary, [role="button"], .project, .filter, .media-btn, .campaign, .ux-card, .edu-card';
+
+  window.addEventListener('mousemove', (e) => {
+    ratonX = e.clientX; ratonY = e.clientY;
+    if (!vivo) {
+      vivo = true;
+      // La primera vez, coloca todo bajo el mouse para que no venga volando
+      puntoX = aroX = ratonX; puntoY = aroY = ratonY;
+      cola.forEach(p => { p.x = ratonX; p.y = ratonY; });
+    }
+    // Se enciende en cada movimiento: si el puntero salió de la ventana
+    // y vuelve, el cursor reaparece sin depender de otro evento.
+    cursor.classList.add('is-on');
+    const bajo = e.target instanceof Element ? e.target : null;
+    cursor.classList.toggle('is-link', !!(bajo && bajo.closest(PULSABLE)));
+    // Sobre las secciones oscuras el punto se aclara para seguir viéndose
+    cursor.classList.toggle('is-dark', !!(bajo && bajo.closest('.section-dark, .ticker, .lightbox, footer')));
+  }, { passive:true });
+
+  document.addEventListener('mousedown', () => cursor.classList.add('is-press'));
+  document.addEventListener('mouseup',   () => cursor.classList.remove('is-press'));
+  document.addEventListener('mouseleave', () => cursor.classList.remove('is-on'));
+  document.addEventListener('mouseenter', () => cursor.classList.add('is-on'));
+  window.addEventListener('blur', () => cursor.classList.remove('is-on'));
 }
 </script>
 

@@ -1,0 +1,231 @@
+/* ============================================================================
+   HOJA DE ESTILOS COMPARTIDA · Casos de estudio de pauta
+   ----------------------------------------------------------------------------
+   La usan 01-campana.html, 02-campana.html y 03-campana.html. Si editas algo
+   aquí, cambia en los tres a la vez: la idea es que se lean como una colección.
+
+   Cada caso son 3 páginas:
+     01  Portada y resumen general
+     02  Punto de partida, estrategia y ejecución
+     03  Resultados y conclusión
+
+   Cada caso define sus colores en el <style> de su archivo:
+     --c    acento principal (el mismo de su tarjeta en la landing)
+     --c-s  versión suave del principal (fondos)
+     --k    acento secundario (segundo canal o segundo periodo)
+     --k-s  versión suave del secundario
+
+   Y opcionalmente, cuando el acento no contrasta bastante como TEXTO sobre los
+   fondos claros (le pasa a la mostaza):
+     --c-ink  versión oscurecida del principal, solo para tipografía
+     --k-ink  lo mismo para el secundario
+   Los rellenos (franjas, bordes) siguen usando --c y --k, así que el color de
+   marca no cambia: solo se oscurece la letra.
+
+   Colores y tipografías salen de index.html.
+   ============================================================================ */
+
+/* ---------- Neutros heredados de la landing ---------- */
+:root{
+  --cream:    #FBF6F0;
+  --sand:     #F6EADB;
+  --espresso: #221913;
+  --ink-soft: #4C3B33;
+  --muted:    #8C7A6F;
+  --line:     #E6D8C9;
+
+  /* Por defecto el texto usa el mismo acento que los rellenos. */
+  --c-ink: var(--c);
+  --k-ink: var(--k);
+
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --text:    "Bitter", Georgia, "Times New Roman", serif;
+}
+
+/* ---------- Página ---------- */
+@page{ size: A4 landscape; margin: 0; }
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+
+html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+
+body{
+  font-family:var(--text); font-size:10.2pt; line-height:1.62;
+  color:var(--espresso); background:var(--cream); font-weight:400;
+}
+
+.page{
+  position:relative; overflow:hidden;
+  width:297mm; height:210mm;
+  padding:17mm 20mm 14mm;
+  background:var(--cream);
+  display:flex; flex-direction:column;
+  page-break-after:always; break-after:page;
+}
+.page:last-child{ page-break-after:auto; break-after:auto; }
+
+/* Franja de color arriba, igual que las tarjetas de la landing */
+.page::before{
+  content:""; position:absolute; inset:0 0 auto 0;
+  height:4.2mm; background:var(--c);
+}
+
+h1,h2,h3,h4{ font-family:var(--display); font-weight:500; line-height:1.16; letter-spacing:-.015em; }
+
+.eyebrow{
+  font-family:var(--text); font-size:7.4pt; font-weight:600;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--c-ink);
+}
+
+/* Cuerpo de la página: ocupa el espacio libre entre cabecera y pie. */
+.main{ flex:1; display:flex; flex-direction:column; justify-content:center; padding-bottom:3mm; }
+
+/* ---------- Pie de página ---------- */
+.foot{
+  margin-top:auto; padding-top:5.5mm;
+  border-top:1px solid var(--line);
+  display:flex; justify-content:space-between; align-items:baseline;
+  font-size:7.2pt; letter-spacing:.1em; text-transform:uppercase;
+  font-weight:600; color:var(--muted);
+}
+.foot .num{ font-family:var(--display); font-size:9pt; letter-spacing:0; color:var(--c-ink); }
+
+/* ============================ PORTADA ============================ */
+.cover{ padding:0; flex-direction:row; }
+.cover::before{ display:none; }
+
+.cover-main{
+  flex:1 1 62%; padding:23mm 16mm 14mm 20mm;
+  display:flex; flex-direction:column;
+}
+.cover-side{
+  flex:0 0 38%; background:var(--c-s);
+  padding:23mm 18mm 14mm;
+  display:flex; flex-direction:column; justify-content:center;
+  border-left:1px solid rgba(0,0,0,.07);
+}
+
+.cover-num{
+  font-family:var(--display); font-size:52pt; font-weight:300;
+  line-height:1; color:var(--c-ink); opacity:.42; letter-spacing:-.03em;
+}
+.cover h1{ font-size:26pt; font-weight:400; margin-top:7mm; max-width:15em; }
+
+/* Resumen general: el párrafo de apertura, en el mismo registro del informe */
+.summary{
+  margin-top:7mm; font-size:10.4pt; line-height:1.68; color:var(--ink-soft);
+  max-width:36em; font-weight:400;
+}
+.summary + .summary{ margin-top:4mm; }
+
+.cover-meta{
+  margin-top:auto; padding-top:8mm; border-top:1px solid var(--line);
+  display:flex; gap:12mm; flex-wrap:wrap;
+}
+.cover-meta div small{
+  display:block; font-size:7pt; letter-spacing:.14em; text-transform:uppercase;
+  font-weight:600; color:var(--muted); margin-bottom:1.6mm;
+}
+.cover-meta div b{
+  font-family:var(--display); font-size:10.5pt; font-weight:500; color:var(--espresso);
+}
+
+/* Cifras destacadas de la portada */
+.cover-side .eyebrow{ margin-bottom:8mm; }
+.headline-stat{ margin-bottom:9mm; }
+.headline-stat b{
+  display:block; font-family:var(--display); font-size:29pt; font-weight:600;
+  line-height:1; color:var(--c-ink); letter-spacing:-.02em;
+}
+.headline-stat small{
+  display:block; margin-top:2.4mm; font-size:8pt; line-height:1.45;
+  letter-spacing:.09em; text-transform:uppercase; font-weight:600; color:var(--ink-soft);
+}
+.cover-note{
+  margin-top:4mm; padding-top:6mm; border-top:1px solid rgba(0,0,0,.12);
+  font-size:7.6pt; line-height:1.55; color:var(--ink-soft); font-style:italic;
+}
+
+/* ============================ CABECERA DE SECCIÓN ============================ */
+.head{ margin-bottom:8mm; }
+.head h2{ font-size:20pt; font-weight:400; margin-top:3.5mm; }
+
+/* ============================ PANELES ============================
+   El panel es la unidad de contenido de las páginas 02 y 03: una caja con
+   franja de color arriba, un título y dentro una lista de puntos (.bullets)
+   o una lista de datos con su cifra a la derecha (.rows).
+   ================================================================ */
+.trio{ display:grid; grid-template-columns:.85fr 1.075fr 1.075fr; gap:6.5mm; align-items:stretch; }
+.duo{  display:grid; grid-template-columns:1fr 1fr; gap:6.5mm; align-items:stretch; }
+
+.panel{
+  border:1px solid var(--line); border-radius:3.2mm;
+  padding:7mm 6.5mm 6.5mm; background:#fff;
+  position:relative; overflow:hidden;
+}
+.panel::before{ content:""; position:absolute; inset:0 0 auto 0; height:1.4mm; background:var(--c); }
+.panel.alt::before{ background:var(--k); }
+.panel.sand{ background:var(--sand); }
+
+.panel h3{ font-size:11.6pt; margin-bottom:1mm; }
+.panel .when{
+  display:block; font-size:7pt; letter-spacing:.13em; text-transform:uppercase;
+  font-weight:600; color:var(--muted); margin-bottom:4.5mm;
+}
+
+/* Lista de puntos: estrategia y ejecución */
+.bullets{ list-style:none; }
+.bullets li{
+  position:relative; padding-left:5mm; margin-bottom:4mm;
+  font-size:9.4pt; line-height:1.6; color:var(--ink-soft);
+}
+.bullets li:last-child{ margin-bottom:0; }
+.bullets li::before{
+  content:""; position:absolute; left:0; top:2.05mm;
+  width:2mm; height:2mm; border-radius:.5mm; background:var(--c);
+}
+.panel.alt .bullets li::before{ background:var(--k); }
+.bullets strong{ color:var(--espresso); font-weight:600; }
+
+/* Lista de datos: etiqueta a la izquierda, cifra a la derecha */
+.rows{ list-style:none; }
+.rows li{
+  display:flex; justify-content:space-between; align-items:baseline; gap:5mm;
+  padding:3.1mm 0; border-bottom:1px solid var(--line); font-size:9.4pt;
+}
+.rows li:last-child{ border-bottom:0; padding-bottom:0; }
+.rows li span{ color:var(--ink-soft); }
+.rows li b{
+  font-family:var(--display); font-size:11.5pt; font-weight:600;
+  color:var(--c-ink); white-space:nowrap; text-align:right;
+}
+.panel.alt .rows li b{ color:var(--k-ink); }
+
+/* En el panel de "punto de partida" la columna es estrecha y sus valores son
+   largos ("Conversaciones", "Costo / resultado"): ahí el dato se apila, con la
+   etiqueta arriba en versalitas y la cifra debajo, para que nada se parta. */
+.panel.sand .rows li{ display:block; padding:3.4mm 0; }
+.panel.sand .rows li span{
+  display:block; font-size:7pt; letter-spacing:.13em; text-transform:uppercase;
+  font-weight:600; color:var(--muted); margin-bottom:1.4mm;
+}
+.panel.sand .rows li b{ font-size:12pt; text-align:left; white-space:normal; }
+
+/* ---------- Conclusión: cierra la página 03, sin recuadro oscuro ---------- */
+.conclusion{
+  margin-top:7mm; background:var(--c-s); border-radius:3.2mm;
+  padding:7mm 8mm; display:grid; grid-template-columns:auto 1fr; gap:9mm;
+  align-items:start;
+}
+.conclusion h3{
+  font-size:11.6pt; white-space:nowrap; padding-top:.4mm; color:var(--espresso);
+}
+.conclusion p{ font-size:9.8pt; line-height:1.7; color:var(--ink-soft); }
+.conclusion p + p{ margin-top:3.5mm; }
+.conclusion strong{ color:var(--espresso); font-weight:600; }
+
+/* ---------- Nota al pie de una página ---------- */
+.note{
+  margin-top:6mm; font-size:8pt; line-height:1.6; color:var(--muted); font-style:italic;
+  padding-left:5mm; border-left:1px solid var(--line);
+}

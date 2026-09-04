@@ -28,7 +28,7 @@ La página recuerda el idioma elegido y, la primera vez, detecta el del navegado
 | **Los videos y las imágenes** | Copiarlos a las carpetas `videos/` e `imagenes/` con los nombres de la tabla del punto 3 |
 
 Todo lo demás ya está con tu información real: experiencia, educación, aptitudes, biografía
-y las **15 piezas del portafolio** con sus enlaces a Instagram.
+y las **13 piezas del portafolio** con sus enlaces a Instagram.
 
 **Nota:** no hay correo en ninguna parte, tal como pediste. El único contacto es LinkedIn.
 
@@ -38,12 +38,13 @@ y las **15 piezas del portafolio** con sus enlaces a Instagram.
 
 ### Estado de los archivos
 
-**Ya están puestos (8 videos, 1 imagen y el carrusel de 12 láminas):**
+**Ya están puestos (9 videos, 1 imagen y 3 carruseles):**
 
 | # | Pieza | Archivo |
 |---|---|---|
 | 04 | Post sobre bibliotecas · Cerlalc | `imagenes/04-cita-cerlalc.jpg` |
 | 07 | Carrusel zodiaco · Paula Demattia | `imagenes/carrusel-zodiaco-demattia/01.jpg` … `12.jpg` |
+| 16 | Campaña de apertura · Tacos María Bonita | `imagenes/carrusel-tacos-maria-bonita/01.jpg` … `03.jpg` |
 | 01 | Premio Iberoamericano de Artes Visuales | `videos/01-presentacion-premio-artes-visuales.mp4` |
 | 02 | Acompañamiento de edición · Smeat and Hueso | `videos/02-edicion-smeat-and-hueso.mp4` |
 | 03 | Guía de edición · La Parrillada Colombiana | `videos/03-guia-edicion-parrillada-colombiana.mp4` |
@@ -51,17 +52,17 @@ y las **15 piezas del portafolio** con sus enlaces a Instagram.
 | 06 | Edición audiovisual · Paula DeMattia | `videos/06-edicion-paula-demattia.mp4` |
 | 09 | Guion técnico y edición · Mezcaluna | `videos/09-guion-tecnico-mezcaluna.mp4` |
 | 12 | Votación del Premio Iberoamericano | `videos/12-presentacion-votacion-premio.mp4` |
-| 13 | Respuesta a comentarios negativos · Smeat and Hueso | `videos/13-crisis-smeat-and-hueso.mp4` |
+| 17 | Video de apertura · Tacos María Bonita | `videos/17-apertura-tacos-maria-bonita.mp4` |
+| 18 | Manejo de redes · Supernova Podcast | `videos/18-supernova-podcast.mp4` |
+| 19 | Presentación corporativa · Kaizen App | `imagenes/carrusel-kaizen-app/01.jpg` … `13.jpg` |
 
-**Faltan (3 imágenes y 2 videos).** Guárdalos con estos nombres exactos y aparecen solos:
+**No falta ningún archivo:** las 13 piezas del portafolio ya tienen su video o su imagen.
 
-| # | Pieza | Archivo |
-|---|---|---|
-| 08 | Diseño y textos | `imagenes/08-diseno-textos.jpg` |
-| 10 | Textos en español e inglés | `imagenes/10-textos-bilingues.jpg` |
-| 11 | Contenido y guía gráfica | `imagenes/11-contenido-guia-grafica.jpg` |
-| 14 | Guion y locución en off | `videos/14-guion-locucion.mp4` |
-| 15 | Guion técnico con voz IA | `videos/15-guion-tecnico-ia.mp4` |
+La pieza 19 son las 13 láminas del PDF original exportadas a JPG (1440×810). Si más
+adelante cambias el PDF, hay que volver a exportar las láminas con los mismos nombres.
+
+En `videos/` también está `13-crisis-smeat-and-hueso.mp4`, que hoy no lo usa ninguna
+tarjeta: quedó de una versión anterior del portafolio.
 
 Si prefieres otros nombres, cámbialos en el atributo `data-media` de cada tarjeta
 dentro del `index.html`.
@@ -99,9 +100,29 @@ imagenes/carrusel-zodiaco-demattia/
 Para convertir cualquier otra tarjeta en carrusel: agrégale `data-carrusel`, crea su
 carpeta y apunta `data-media` a la primera lámina.
 
+### Proporción de la miniatura (`data-formato`)
+
+Normalmente no hay que tocar nada: los `.mp4` se muestran verticales (9:16) y las
+imágenes en 4:5. Cuando eso no alcanza, se agrega `data-formato` al `<li>`:
+
+| Valor | Para qué |
+|---|---|
+| `9x16` | Imagen vertical (1080×1920) que debe verse como un reel |
+| `post` | Post cuadrado o 4:5. Miniatura en 4:5, la lámina llena toda la caja. Un post 4:5 encaja exacto; uno cuadrado pierde un 10% por costado, así que deja los textos hacia el centro |
+| `lamina` | Presentación horizontal 16:9. Miniatura en 16:9 y la tarjeta ocupa **dos columnas**, porque en un ancho normal la lámina queda ilegible |
+
+Los dos últimos mandan la tarjeta al final de la grilla. Es a propósito: esas piezas
+son mucho más bajas que los reels y, si quedan intercaladas, las filas se ven
+disparejas. Agrupadas al final, el portafolio se lee ordenado. Hoy usan `post` el
+post de Cerlalc y el carrusel del zodiaco, y `lamina` la presentación de Kaizen App.
+
+Cuando una pieza es horizontal, al abrirla en grande la ventana también se ensancha
+sola (hasta 1180 px) y las flechas del carrusel se meten dentro de la imagen. Eso lo
+decide el JS midiendo la pieza, no hay que configurar nada.
+
 **Antes de publicar: comprime los videos pesados.**
 
-Los 8 videos actuales suman **57 MB**. Funciona, pero tres se pueden bajar bastante:
+Los 10 videos actuales suman unos **73 MB**. Funciona, pero tres se pueden bajar bastante:
 
 | Archivo | Ahora | Ideal |
 |---|---|---|
@@ -109,8 +130,13 @@ Los 8 videos actuales suman **57 MB**. Funciona, pero tres se pueden bajar basta
 | `06-edicion-paula-demattia.mp4` | 13,5 MB | 4–5 MB |
 | `01-presentacion-premio-artes-visuales.mp4` | 11,1 MB | 4–5 MB |
 
-Bajarlos a ~5 MB deja el total en unos 25 MB y la página carga mucho más rápido,
-sobre todo desde el celular.
+Bajarlos a ~5 MB cada uno deja el total en unos 45 MB y la página carga mucho más
+rápido, sobre todo desde el celular.
+
+Ya están comprimidos a 720×1280 desde su original en 4K el clip de Supernova
+(`18-supernova-podcast.mp4`, 10,5 MB) y el de apertura de Tacos María Bonita
+(`17-apertura-tacos-maria-bonita.mp4`, 6,4 MB; el 4K original quedó guardado en
+`Descargas` como `17-apertura-tacos-maria-bonita-ORIGINAL-4K.mp4`).
 
 - Para comprimir sin instalar nada: **freeconvert.com/video-compressor**.
   Con programa: **HandBrake** (gratis, preset "Fast 720p30").
@@ -123,22 +149,26 @@ sobre todo desde el celular.
 Cada tarjeta lleva `data-cat` con **una o varias** categorías separadas por espacio:
 
 ```html
-<li class="project accent-2" data-cat="video copy">
+<li class="project accent-2" data-cat="guion copy">
 ```
 
-Esa pieza aparece tanto en el filtro *Edición audiovisual* como en *Redacción*.
-Valores disponibles: `diseno` · `video` · `guion` · `copy` · `camara` · `crisis`.
+Esa pieza aparece tanto en el filtro *Guion y concepto* como en *Copy y concepto*.
+Valores disponibles: `diseno` · `edicion` · `guion` · `copy` · `camara`.
 
-Reparto actual de las 15 piezas:
+El texto que se ve en la tarjeta (el renglón pequeño en mayúsculas sobre el título)
+es independiente del filtro: se escribe a mano en `<p class="project-cat">`. Hoy los
+cinco rótulos en uso son **Diseño**, **Edición**, **Guion · Concepto · Copy**,
+**Copy · Concepto** y **En cámara**.
+
+Reparto actual de las 13 piezas (una pieza puede estar en varios filtros):
 
 | Filtro | Piezas |
 |---|---|
-| Diseño gráfico | 5 |
-| Edición audiovisual | 6 |
-| Guion y locución | 4 |
-| Redacción | 5 |
-| En cámara | 2 |
-| Gestión de crisis | 1 |
+| Diseño | 1 |
+| Edición | 3 |
+| Guion y concepto | 6 |
+| Copy y concepto | 6 |
+| En cámara | 3 |
 
 Para crear una categoría nueva, agrega su botón arriba y usa el mismo valor en `data-cat`:
 
@@ -147,6 +177,39 @@ Para crear una categoría nueva, agrega su botón arriba y usa el mismo valor en
   <span class="t" lang="es">Mi categoría</span><span class="t" lang="en">My category</span>
 </button>
 ```
+
+### Pauta con resultados
+
+Cada tarjeta de campaña lleva, en este orden: el *eyebrow* (`<p class="project-cat">`,
+por ejemplo "Meta Ads · Video testing"), el título, la descripción, **tres datos
+principales** con su etiqueta, el periodo y el botón "Ver caso".
+
+Los tres datos van en `<ul class="campaign-stats">`, un renglón por dato, con la
+etiqueta a la izquierda y la cifra a la derecha:
+
+```html
+<li><b>USD 499,66</b><small>Inversión</small></li>
+```
+
+Ojo con los decimales: en español van con coma (`USD 1,68`, `13,6 K`) y en inglés con
+punto (`USD 1.68`, `13.6K`). Como todo lo demás, van en su pareja de `<span class="t">`.
+
+El botón "Ver caso" apunta al PDF de `data-informe`. Mientras el PDF no exista en la
+carpeta `informes/`, el botón se queda apagado en gris y no se puede pulsar.
+
+### El menú de arriba
+
+"Portafolio" es un desplegable con tres destinos:
+
+| Opción | A dónde lleva |
+|---|---|
+| Piezas y videos | `#portafolio` — la grilla de tarjetas |
+| UX/UI | `#uxui` — el bloque de los cuatro casos |
+| Ads | `#resultados` — Pauta con resultados |
+
+En computador se abre al pasar el mouse y también con clic; en celular se despliega
+hacia abajo, indentado. Para agregar otro destino basta con sumar un `<li>` dentro de
+`<ul class="nav-sub">` y ponerle al bloque de destino un `id` con ese mismo nombre.
 
 ### Agregar una pieza
 
