@@ -2565,7 +2565,7 @@ if ('IntersectionObserver' in window) {
     entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); }
     });
-  }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
   reveals.forEach(el => io.observe(el));
 } else {
   reveals.forEach(el => el.classList.add('visible'));
